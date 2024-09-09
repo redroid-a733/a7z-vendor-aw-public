@@ -1,0 +1,31 @@
+android_app {
+    name: "AwlogSettings",
+    srcs: ["app/src/main/**/*.kt"],
+    certificate: "platform",
+    platform_apis: true,
+    manifest: "app/src/main/AndroidManifest.xml",
+    resource_dirs: ["app/src/main/res"],
+    static_libs: [
+        "androidx.core_core",
+        "androidx.appcompat_appcompat",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.preference_preference",
+        "okhttp-4.6.0",
+        "okio-2.6.0",
+    ],
+
+    optimize: {
+        //enabled: false,
+        proguard_flags_files: ["app/proguard-rules.pro"],
+    },
+}
+
+java_import {
+    name: "okhttp-4.6.0",
+    jars: ["libs/okhttp-4.6.0.jar"],
+}
+
+java_import {
+    name: "okio-2.6.0",
+    jars: ["libs/okio-2.6.0.jar"],
+}

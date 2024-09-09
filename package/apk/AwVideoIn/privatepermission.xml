@@ -1,0 +1,6 @@
+<permissions>
+    <privapp-permissions package="com.softwinner.awvideoin">
+        <permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+        <permission name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    </privapp-permissions>
+</permissions>

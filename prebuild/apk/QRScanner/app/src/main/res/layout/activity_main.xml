@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:keepScreenOn="true"
+    android:background="#99555555"
+    android:layoutMode="clipBounds">
+
+    <Button
+        android:id="@+id/grant_permission"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/qr_code_request_camera_permission"
+        android:visibility="gone"/>
+
+    <TextureView
+        android:id="@+id/text"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    <ImageView
+        android:id="@+id/scan_line"
+        android:background="@android:color/transparent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:src="@drawable/scan_wechatline" />
+
+    <Button
+        android:id="@+id/open_flash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        style="?borderlessButtonStyle"
+        android:layout_margin="10dp"
+        android:textAllCaps="false"
+        android:text="@string/qr_code_open_flash"
+        android:textSize="24sp"
+        android:textColor="#fff"
+        android:visibility="invisible"/>
+</RelativeLayout>

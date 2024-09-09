@@ -1,0 +1,12 @@
+
+
+java_library {
+
+    name: "libsystemmix",
+    srcs: ["SystemMix.java"],
+    optimize: {
+        enabled: false,
+    },
+    //LOCAL_JACK_ENABLED := disabled
+
+}

@@ -1,0 +1,21 @@
+cc_binary {
+    name: "wletd",
+
+    srcs: [
+        "main.c",
+    ],
+
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "liblog",
+    ],
+
+    cflags: [
+        "-std=c99",
+        "-Wall",
+    ],
+
+    proprietary: true,
+    init_rc: ["wletd.rc"],
+}

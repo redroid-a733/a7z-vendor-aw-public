@@ -1,0 +1,8 @@
+<resources>
+    <string name="Aw360ModeDVR">com.softwinner.dvr.restructure.mode.Aw360ModeDVR</string>
+    <string name="SingleCameraDVR">com.softwinner.dvr.restructure.mode.SingleCameraDVR</string>
+    <string name="TwoCameraDVR">com.softwinner.dvr.restructure.mode.TwoCameraDVR</string>
+    <string name="FourCameraDVR">com.softwinner.dvr.restructure.mode.FourCameraDVR</string>
+    <string name="SpliceTwoDVR">com.softwinner.dvr.restructure.mode.SpliceTwoDVR</string>
+    <string name="SpliceFourDVR">com.softwinner.dvr.restructure.mode.SpliceFourDVR</string>
+</resources>

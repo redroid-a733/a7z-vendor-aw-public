@@ -1,0 +1,138 @@
+android_app_import {
+    name: "QRScanner",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    apk: "qrsacnner.apk",
+}
+
+// srcs: ["app/src/main/java/**/*.java"],
+/* some library is not compatible, so we compile by AS
+android_app {
+    name: "QRScanner_code",
+    static_libs: [
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.appcompat_appcompat",
+        "androidx.annotation_annotation",
+        "barcode-scanning-17.0.2",
+        "barcode-scanning-common-17.0.0",
+        "common-18.5.0",
+        "vision-common-17.2.0",
+        "vision-interfaces-16.1.0",
+        "play-services-mlkit-barcode-scanning-18.1.0",
+        "play-services-base-18.1.0",
+        "play-services-basement-18.1.0",
+        "image-1.0.0-beta1",
+        "play-services-tasks-18.0.2",
+        "firebase-annotations-16.0.0",
+        "firebase-encoders-16.1.0",
+        "firebase-common-20.1.2",
+        "firebase-encoders-json-17.1.0",
+        "transport-api-2.2.1",
+        "qr-javax-inject",
+        "transport-backend-cct-2.3.3",
+        "firebase-components-16.1.0",
+        "transport-runtime-2.2.6",
+    ],
+    resource_dirs: ["app/src/main/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+}
+
+java_import {
+    name: "firebase-encoders-16.1.0",
+    jars: ["app/src/main/libs/firebase-encoders-16.1.0.jar"],
+}
+
+java_import {
+    name: "firebase-annotations-16.0.0",
+    jars: ["app/src/main/libs/firebase-annotations-16.0.0.jar"],
+}
+
+java_import {
+    name: "qr-javax-inject",
+    jars: ["app/src/main/libs/javax.inject-1.jar"],
+}
+
+android_library_import {
+    name: "barcode-scanning-17.0.2",
+    aars: ["app/src/main/libs/barcode-scanning-17.0.2.aar"],
+}
+
+android_library_import {
+    name: "barcode-scanning-common-17.0.0",
+    aars: ["app/src/main/libs/barcode-scanning-common-17.0.0.aar"],
+}
+
+android_library_import {
+    name: "common-18.5.0",
+    aars: ["app/src/main/libs/common-18.5.0.aar"],
+}
+
+android_library_import {
+    name: "vision-common-17.2.0",
+    aars: ["app/src/main/libs/vision-common-17.2.0.aar"],
+}
+
+android_library_import {
+    name: "vision-interfaces-16.1.0",
+    aars: ["app/src/main/libs/vision-interfaces-16.1.0.aar"],
+}
+
+android_library_import {
+    name: "play-services-mlkit-barcode-scanning-18.1.0",
+    aars: ["app/src/main/libs/play-services-mlkit-barcode-scanning-18.1.0.aar"],
+}
+
+android_library_import {
+    name: "play-services-base-18.1.0",
+    aars: ["app/src/main/libs/play-services-base-18.1.0.aar"],
+}
+
+android_library_import {
+    name: "play-services-basement-18.1.0",
+    aars: ["app/src/main/libs/play-services-basement-18.1.0.aar"],
+}
+
+android_library_import {
+    name: "play-services-tasks-18.0.2",
+    aars: ["app/src/main/libs/play-services-tasks-18.0.2.aar"],
+}
+
+android_library_import {
+    name: "image-1.0.0-beta1",
+    aars: ["app/src/main/libs/image-1.0.0-beta1.aar"],
+}
+
+android_library_import {
+    name: "transport-runtime-2.2.6",
+    aars: ["app/src/main/libs/transport-runtime-2.2.6.aar"],
+}
+
+android_library_import {
+    name: "firebase-components-16.1.0",
+    aars: ["app/src/main/libs/firebase-components-16.1.0.aar"],
+}
+
+android_library_import {
+    name: "transport-backend-cct-2.3.3",
+    aars: ["app/src/main/libs/transport-backend-cct-2.3.3.aar"],
+}
+
+android_library_import {
+    name: "transport-api-2.2.1",
+    aars: ["app/src/main/libs/transport-api-2.2.1.aar"],
+}
+
+android_library_import {
+    name: "firebase-common-20.1.2",
+    aars: ["app/src/main/libs/firebase-common-20.1.2.aar"],
+}
+
+android_library_import {
+    name: "firebase-encoders-json-17.1.0",
+    aars: ["app/src/main/libs/firebase-encoders-json-17.1.0.aar"],
+}
+*/

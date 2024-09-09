@@ -1,0 +1,16 @@
+type dragonservice, domain;
+type dragonservice_exec, exec_type, system_file_type, file_type;
+
+init_daemon_domain(dragonservice)
+
+typeattribute dragonservice coredomain;
+typeattribute dragonservice mlstrustedsubject;
+
+binder_use(dragonservice)
+binder_service(dragonservice)
+
+allow dragonservice softwinner_service:service_manager { add find };
+allow dragonservice servicemanager:binder { call transfer };
+allow dragonservice root_block_device:blk_file { read write open };
+allow dragonservice block_device:dir { search };
+allow dragonservice private_block_device:blk_file { read write open };

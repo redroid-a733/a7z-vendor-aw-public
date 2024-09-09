@@ -1,0 +1,6 @@
+#dragonservice
+/system/bin/dragonservice u:object_r:dragonservice_exec:s0
+
+#battery input stream
+/sys/devices/platform/soc@2900000/7081400\.s_twi/i2c-6/6-0034/axp2202-usb-power-supply\.0/power_supply/axp2202-usb/input_current_limit u:object_r:battery_input_module:s0
+/sys/devices/platform/soc@2900000/7081400\.s_twi/i2c-6/6-0034/axp803-usb-power-supply\.0/power_supply/axp803-usb/input_current_limit u:object_r:battery_input_module:s0

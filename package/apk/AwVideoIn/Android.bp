@@ -1,0 +1,30 @@
+android_app {
+    name: "AwVideoIn",
+    srcs: ["app/src/main/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    required: [
+        "privapp_whitelist_awvideoin",
+    ],
+    manifest: "app/src/main/AndroidManifest.xml",
+    resource_dirs: ["app/src/main/res"],
+    static_libs: [
+        "androidx.core_core",
+        "androidx.appcompat_appcompat",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.preference_preference",
+    ],
+
+    optimize: {
+        //enabled: false,
+        proguard_flags_files: ["app/proguard-rules.pro"],
+    },
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_awvideoin",
+    sub_dir: "permissions",
+    src: "privatepermission.xml",
+    filename_from_src: true,
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <dimen name="float_button_size">52dp</dimen>
+    <dimen name="float_button_bound_offset">5dp</dimen>
+    <dimen name="float_panel_height">320dp</dimen>
+    <dimen name="float_panel_width">180dp</dimen>
+    <dimen name="float_action_padding">10dp</dimen>
+    <dimen name="float_action_size">52dp</dimen>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_header">日志设置</string>
+    <string name="enabled">启用</string>
+    <string name="logcat">系统Logcat</string>
+    <string name="kernel_log">内核日志</string>
+    <string name="crashdump">原生代码崩溃转储</string>
+
+    <string name="Advanced_header">高级</string>
+    <string name="awlog_path">存储路径</string>
+    <!-- Logcat Settings -->
+    <string name="logcat_buffer_type">缓存类型</string>
+    <string name="single_log_size">单个日志的大小</string>
+    <string name="log_limit_count">日志限制数量</string>
+    <string name="boot_enabled">启用启动</string>
+    <string name="boot_enabled_summary">重启后自动运行</string>
+
+    <string name="help_center">帮助中心</string>
+    <string name="report_bug_for_help">报告缺陷获取帮助</string>
+    <string name="help_center_upload">上传</string>
+    <string name="help_center_issue_title">问题标题</string>
+    <string name="help_center_issue_details">问题详情</string>
+    <string name="help_center_issue_report">缺陷上报</string>
+    <string name="help_center_issue_report_success">成功</string>
+    <string name="help_center_issue_report_failed">失败</string>
+    <string name="help_center_issue_report_confirm">我知道了</string>
+</resources>

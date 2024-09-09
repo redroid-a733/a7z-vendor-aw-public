@@ -1,0 +1,9 @@
+java_library {
+
+    name: "libgifplayer",
+    srcs: ["GifPlayer.java"],
+    optimize: {
+        enabled: false,
+    },
+
+}

@@ -1,0 +1,20 @@
+android_app {
+
+    name: "AWFloatWindowBall",
+    platform_apis: true,
+    static_libs: [
+        "androidx.appcompat_appcompat",
+        "androidx.localbroadcastmanager_localbroadcastmanager",
+    ],
+
+    manifest: "app/src/main/AndroidManifest.xml",
+
+    srcs: ["app/src/main/**/*.java"],
+    resource_dirs: ["app/src/main/res"],
+
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+
+}

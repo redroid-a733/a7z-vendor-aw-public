@@ -1,0 +1,27 @@
+cc_library_shared {
+    name: "libntc_jni",
+
+    srcs: ["com_softwinner_Ntc.cpp"],
+
+    shared_libs: [
+        "libandroid_runtime",
+        "libnativehelper",
+        "libutils",
+        "libbinder",
+        "libui",
+        "libcutils",
+        "libntcservice",
+        "liblog"
+    ],
+
+    static_libs: [],
+
+    include_dirs: [
+        "frameworks/base/core/jni",
+    ],
+
+    cflags: ["-Wno-unused-parameter"],
+
+    host_ldlibs: ["-llog"],
+
+}

@@ -1,0 +1,34 @@
+cc_library_shared {
+    name: "libnativefile",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Werror",
+    ],
+
+    srcs: ["**/*.cpp"],
+
+    shared_libs: [
+        //"libcutils",
+        //"libutils",
+        "liblog",
+    ],
+
+    header_libs: ["jni_headers"],
+    product_variables: {
+        debuggable: {
+            cflags: [
+                "-DDCHECK_ALWAYS_ON",
+                "-DDTA_ENABLED"
+            ],
+        },
+    },
+    sanitize: {
+        integer_overflow: true,
+        misc_undefined: ["bounds"],
+        scs: true,
+    },
+}
+
+

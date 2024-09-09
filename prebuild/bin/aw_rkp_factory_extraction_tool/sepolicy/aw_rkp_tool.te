@@ -1,0 +1,5 @@
+allow hal_keymint_default root_block_device:blk_file { read write open };
+allow hal_keymint_default block_device:dir { search };
+allow hal_keymint_default private_block_device:blk_file { read write open };
+allow hal_keymint_default hal_keymint_default:binder { call };
+#allow aw_rkp_tool hal_remotelyprovisionedcomponent_service:service_manager { find };

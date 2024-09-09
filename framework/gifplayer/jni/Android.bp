@@ -1,0 +1,24 @@
+cc_library_shared {
+    // $(warning "gifplayer jni compiling ...")
+    name: "libgifplayer_jni",
+
+    shared_libs: [
+        "libnativehelper",
+        "liblog",
+        "libjnigraphics",
+        "libandroid",
+    ],
+    include_dirs: [
+        "external/giflib",
+        "frameworks/base/core/jni",
+    ],
+
+    srcs: [
+        "PthreadSleep.cpp",
+        "SyncTime.cpp",
+        "GifPlayer.cpp",
+        "GifJni.cpp",
+    ],
+
+    static_libs: ["libgif"],
+}

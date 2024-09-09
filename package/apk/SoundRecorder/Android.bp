@@ -1,0 +1,9 @@
+android_app {
+    name: "SoundRecorder",
+    srcs: ["**/*.java"],
+    platform_apis: true,
+
+    jni_libs: [
+        "libmp3recorder_jni",
+    ],
+}

@@ -1,0 +1,9 @@
+java_library {
+
+    name: "libadmanager",
+    srcs: ["AdManager.java"],
+    optimize: {
+        enabled: false,
+    },
+
+}

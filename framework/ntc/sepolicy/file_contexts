@@ -1,0 +1,6 @@
+/system/bin/ntcservice     u:object_r:ntcservice_exec:s0
+
+#/sys/class/power_supply/axp2202-battery/temp_alert_max    u:object_r:sysfs_ntc:s0
+#/sys/class/power_supply/axp2202-battery/temp_alert_min    u:object_r:sysfs_ntc:s0
+#/sys/class/power_supply/axp2202-battery/temp_ambient_alert_max    u:object_r:sysfs_ntc:s0
+#/sys/class/power_supply/axp2202-battery/temp_ambient_alert_min    u:object_r:sysfs_ntc:s0

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">test Ads</string>
+    <string name="button_text_setbootlogo">set BootLogo</string>
+    <string name="button_text_setbootanimation">set BootAnimation</string>
+    <string name="replace_boot_logo">Replace bootlogo</string>
+
+    <string-array name="boot_logo_animation_choices">
+        <item>@string/button_text_setbootlogo</item>
+    </string-array>
+
+</resources>

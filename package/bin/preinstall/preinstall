@@ -1,0 +1,48 @@
+#!/system/bin/sh
+
+#!/system/bin/sh
+
+FLAG_FILE="/data/local/tmp/preinstalled"
+TEP_FLAG_FILE="/data/local/tmp/tmp_preinstalled"
+TMP_APK_FILE="/data/local/tmp/preinstall.apk"
+OEM_FILE="/oem/delete.txt"
+apks=$(find /system/preinstall /vendor/preinstall /product/preinstall /oem/preinstall -name *.apk 2> /dev/null)
+
+function is_skip_install(){
+    if [ ! -f "$OEM_FILE" ]; then
+        return 0
+    else
+        cat $OEM_FILE | while read line
+        do
+            if [[ $1 == *$line* ]]; then
+                return 1
+            fi
+        done
+    fi
+    return 0
+}
+
+if [ ! -z "$apks" ]; then
+    if [ ! -f $FLAG_FILE ]; then
+        touch $FLAG_FILE
+    else
+        awk '!a[$0]++' $FLAG_FILE > $TEP_FLAG_FILE
+        mv $TEP_FLAG_FILE $FLAG_FILE
+    fi
+    for apk in $apks; do
+        result=$(grep "$apk" $FLAG_FILE)
+        echo "search result: $result"
+        if [ -z $result ]; then
+            is_skip_install $apk
+            if [ $? -eq 1 ]; then
+                echo "skip install this apk: $apk"
+                rm &TMP_APK_FILE
+                continue
+            fi
+            cp "$apk" $TMP_APK_FILE
+            cmd package install $TMP_APK_FILE
+            rm $TMP_APK_FILE
+            echo $apk >> $FLAG_FILE
+        fi
+    done
+fi

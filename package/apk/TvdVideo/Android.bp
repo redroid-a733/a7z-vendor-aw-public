@@ -1,0 +1,10 @@
+android_app_import {
+    name: "TvdVideo",
+
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+
+    apk: "TvdVideo.apk",
+}

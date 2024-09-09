@@ -1,0 +1,14 @@
+cc_prebuilt_library_shared {
+    name: "utils",
+    vendor_available: true,
+    multilib: {
+        lib32: {
+            srcs: ["utils32.so"],
+        },
+        lib64: {
+            srcs: ["utils64.so"],
+        },
+    },
+    shared_libs: ["libc++", "liblog"],
+    compile_multilib: "both",
+}

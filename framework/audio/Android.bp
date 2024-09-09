@@ -1,0 +1,17 @@
+java_library {
+    name: "softwinner.audio.static",
+    srcs: [
+        "java/AudioManagerEx.java",
+    ],
+    libs: ["services.core"],
+}
+
+java_library {
+    name: "softwinner.audio",
+    installable: true,
+    srcs: [
+        "java/AudioManagerEx.java",
+    ],
+
+    libs: ["services.core"],
+}

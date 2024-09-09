@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48.0dip"
+    android:height="48.0dip"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+    <group
+        android:name="cross_container"
+        android:pivotX="200"
+        android:pivotY="200">
+        <path
+            android:name="crossA"
+            android:pathData="M160,160 L240,240"
+            android:strokeWidth="10"
+            android:strokeColor="@android:color/white" />
+        <path
+            android:name="crossB"
+            android:pathData="M240,160 L160,240"
+            android:strokeWidth="10"
+            android:strokeColor="@android:color/white" />
+    </group>
+</vector>

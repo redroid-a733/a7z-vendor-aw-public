@@ -1,0 +1,10 @@
+android_app_import {
+    name: "VideoPlayer",
+
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+
+    apk: "VideoPlayer.apk",
+}

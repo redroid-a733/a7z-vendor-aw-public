@@ -1,0 +1,23 @@
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_ambient_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_ambient_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/energy_full_design u:object_r:sysfs_ntc:s0
+
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-battery-power-supply.0/power_supply/axp803-battery/temp_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-battery-power-supply.0/power_supply/axp803-battery/temp_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-battery-power-supply.0/power_supply/axp803-battery/temp_ambient_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-battery-power-supply.0/power_supply/axp803-battery/temp_ambient_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-battery-power-supply.0/power_supply/axp803-battery/energy_full_design u:object_r:sysfs_ntc:s0
+
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_ambient_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/temp_ambient_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/energy_full_design u:object_r:sysfs_ntc:s0
+
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0/power_supply/axp2601-battery/temp_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0/power_supply/axp2601-battery/temp_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0/power_supply/axp2601-battery/temp_ambient_alert_max u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0/power_supply/axp2601-battery/temp_ambient_alert_min u:object_r:sysfs_ntc:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0/power_supply/axp2601-battery/energy_full_design u:object_r:sysfs_ntc:s0

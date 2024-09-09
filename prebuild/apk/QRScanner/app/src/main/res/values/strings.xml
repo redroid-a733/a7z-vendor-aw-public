@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QRScanner</string>
+    <string name="qr_code_parse_type">Type</string>
+    <string name="qr_code_parse_url">URL</string>
+    <string name="qr_code_parse_password">Password</string>
+    <string name="qr_code_parse_title">Title</string>
+    <string name="qr_code_parse_description">Description</string>
+    <string name="qr_code_parse_start_time">Start Time</string>
+    <string name="qr_code_parse_end_time">End Time</string>
+    <string name="qr_code_parse_organizer">Organizer</string>
+    <string name="qr_code_parse_status">Status</string>
+    <string name="qr_code_parse_summary">Summary</string>
+    <string name="qr_code_parse_address">Address</string>
+    <string name="qr_code_parse_subject">Subject</string>
+    <string name="qr_code_parse_body">Body</string>
+    <string name="qr_code_parse_number">Number</string>
+    <string name="qr_code_parse_email">Email</string>
+    <string name="qr_code_parse_name">Name</string>
+    <string name="qr_code_parse_organization">Organization</string>
+    <string name="qr_code_parse_phone">Phone</string>
+    <string name="qr_code_parse_product">Product</string>
+    <string name="qr_code_parse_text">Text</string>
+    <string name="qr_code_parse_urls">URLS</string>
+    <string name="qr_code_parse_address_city">Address City</string>
+    <string name="qr_code_parse_address_state">Address State</string>
+    <string name="qr_code_parse_address_street">Address Street</string>
+    <string name="qr_code_parse_address_zip">Address Zip</string>
+    <string name="qr_code_parse_birth_date">Birth date</string>
+    <string name="qr_code_parse_document_type">Document Type</string>
+    <string name="qr_code_parse_expiry_date">Expiry Date</string>
+    <string name="qr_code_parse_first_name">First Name</string>
+    <string name="qr_code_parse_middle_name">Middle Name</string>
+    <string name="qr_code_parse_last_name">Last Name</string>
+    <string name="qr_code_parse_gender">Gender</string>
+    <string name="qr_code_parse_issue_date">Issue Date</string>
+    <string name="qr_code_parse_issuing_country">Issuing Country</string>
+    <string name="qr_code_parse_license_number">License Number</string>
+    <string name="qr_code_parse_latitude">Latitude</string>
+    <string name="qr_code_parse_longitude">Longitude</string>
+    <string name="qr_code_parse_message">Message</string>
+    <string name="qr_code_parse_unknow">UNKNOW QR CODE</string>
+
+    <string name="qr_code_go_right_now">Open the link now</string>
+    <string name="qr_code_open_flash">Click to open flash</string>
+    <string name="qr_code_close_flash">Click to close flash</string>
+    <string name="qr_code_no_camera">The device does not have a camera!</string>
+    <string name="qr_code_request_camera_permission">Request Camera permission</string>
+</resources>

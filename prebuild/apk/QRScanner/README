@@ -1,0 +1,5 @@
+How to build:
+
+1. import the project to Android Studio.
+2. gradle build.
+3. Generate the apk and replace under the current directory.

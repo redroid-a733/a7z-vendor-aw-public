@@ -1,0 +1,12 @@
+android_app {
+    name: "Test_AD",
+
+    srcs: ["**/*.java"],
+    static_libs: [
+        "libadmanager",
+        "androidx.appcompat_appcompat",
+        "androidx.documentfile_documentfile",
+    ],
+    certificate: "platform",
+    platform_apis: true,
+}

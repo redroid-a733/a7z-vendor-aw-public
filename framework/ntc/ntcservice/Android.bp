@@ -1,0 +1,18 @@
+cc_binary {
+    name: "ntcservice",
+
+    srcs: ["main_ntcservice.cpp"],
+
+    shared_libs: [
+        "libntcservice",
+        "libutils",
+        "liblog",
+        "libbinder",
+    ],
+
+    init_rc: ["ntcservice.rc"],
+
+    header_libs: [
+    "libntc_header"
+    ]
+}

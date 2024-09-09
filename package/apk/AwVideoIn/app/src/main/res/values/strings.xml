@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AwVideoIn</string>
+    <string name="permission_refuse">Permission request denied</string>
+    <string name="msg_save_pic_success">Photo capture succeeded:</string>
+    <string name="msg_save_pic_failed">Photo capture failed:</string>
+    <string name="msg_save_video_success">Video capture succeeded:</string>
+    <string name="msg_save_video_failed">Video capture failed:</string>
+    <string name="choose_source">Choose source</string>
+    <string name="pip_mode">Pip mode</string>
+</resources>

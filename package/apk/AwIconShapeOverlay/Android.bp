@@ -1,0 +1,31 @@
+runtime_resource_overlay {
+    name: "AwIconShapeCircleOverlay",
+    theme: "AwIconShapeCircle",
+    product_specific: true,
+    manifest: "IconShapeCircleOverlay/AndroidManifest.xml",
+    resource_dirs: ["IconShapeCircleOverlay/res"],
+}
+
+runtime_resource_overlay {
+    name: "AwIconShapeSquareOverlay",
+    theme: "AwIconShapeSquare",
+    product_specific: true,
+    manifest: "IconShapeSquareOverlay/AndroidManifest.xml",
+    resource_dirs: ["IconShapeSquareOverlay/res"],
+}
+runtime_resource_overlay {
+    name: "AwIconShapeSquircleOverlay",
+    theme: "AwIconShapeSquircle",
+    product_specific: true,
+    manifest: "IconShapeSquircleOverlay/AndroidManifest.xml",
+    resource_dirs: ["IconShapeSquircleOverlay/res"],
+}
+
+runtime_resource_overlay {
+    name: "AwIconShapeTeardropOverlay",
+    theme: "AwIconShapeTeardrop",
+    product_specific: true,
+    manifest: "IconShapeTeardropOverlay/AndroidManifest.xml",
+    resource_dirs: ["IconShapeTeardropOverlay/res"],
+}
+

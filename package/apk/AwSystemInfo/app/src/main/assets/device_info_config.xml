@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Config>
+    <Info key="DeviceInfo" type="tab" class="com.softwinner.awsysteminfo.data.DeviceInfo"/>
+    <Info key="MemoryInfo" type="tab" class="com.softwinner.awsysteminfo.data.MemoryInfo"/>
+    <Info key="CPUInfo" type="tab" class="com.softwinner.awsysteminfo.data.CPUInfo"/>
+    <Info key="BatteryInfo" type="tab" class="com.softwinner.awsysteminfo.data.BatteryInfo"/>
+</Config>

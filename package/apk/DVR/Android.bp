@@ -1,0 +1,6 @@
+prebuilt_etc {
+    name: "privapp-allwinnerdvr",
+    sub_dir: "permissions",
+    src: "privapp-allwinnerdvr.xml",
+    filename_from_src: true,
+}

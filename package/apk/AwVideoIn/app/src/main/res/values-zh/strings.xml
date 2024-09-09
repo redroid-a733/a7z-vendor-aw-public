@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AwVideoIn</string>
+    <string name="permission_refuse">没有对应权限</string>
+    <string name="msg_save_pic_success">照片保存成功:</string>
+    <string name="msg_save_pic_failed">照片保存失败:</string>
+    <string name="msg_save_video_success">视频保存成功:</string>
+    <string name="msg_save_video_failed">视频保存成功:</string>
+    <string name="choose_source">选择源</string>
+    <string name="pip_mode">画中画模式</string>
+</resources>

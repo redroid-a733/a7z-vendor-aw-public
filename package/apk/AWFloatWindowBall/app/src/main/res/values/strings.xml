@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">FloatBall</string>
+    <string name="accessibility_desc">Activate the auxiliary function of FloatBall</string>
+</resources>

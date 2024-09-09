@@ -1,0 +1,5 @@
+allow platform_app battery_input_module:file { open getattr read write };
+allow platform_app block_device:dir { search read open getattr };
+allow platform_app private_block_device:blk_file { open };
+allow platform_app sysfs_batteryinfo:dir search;
+allow platform_app system_prop:property_service { set };

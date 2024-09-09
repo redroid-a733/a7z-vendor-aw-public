@@ -1,0 +1,31 @@
+cc_library_shared {
+    name: "libntcservice",
+
+    srcs: [
+        "INtcService.cpp",
+        "NtcService.cpp",
+    ],
+
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "libbinder",
+        "libandroid_runtime",
+        "liblog"
+    ],
+
+    host_ldlibs: ["-llog"],
+
+    header_libs: ["libntc_header"],
+
+    export_header_lib_headers: ["libntc_header"]
+
+}
+
+cc_library_headers {
+
+    name:"libntc_header",
+
+    export_include_dirs: ["."]
+
+}

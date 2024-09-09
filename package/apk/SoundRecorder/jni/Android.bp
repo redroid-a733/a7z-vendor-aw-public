@@ -1,0 +1,35 @@
+cc_library_shared {
+    name: "libmp3recorder_jni",
+
+    srcs: [
+        "jni_init.cpp",
+        "com_android_soundrecorder_Mp3Recorder.cpp",
+        "Mp3Recorder.cpp",
+    ],
+
+    header_libs: [
+        "libnativehelper_header_only",
+        "libmp3lame_headers",
+    ],
+
+    shared_libs: [
+        "liblog",
+        "libandroid",
+        "libnativehelper",
+        "libmp3lame",
+    ],
+
+    static_libs: [
+        "libbase_ndk",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wthread-safety",
+
+        "-D_FILE_OFFSET_BITS=64",
+    ],
+}

@@ -1,0 +1,23 @@
+prebuilt_etc {
+    name: "prog-offload",
+    filename: "offload.o",
+    owner: "allwinner",
+    src: "offload.o",
+    relative_install_path: "bpf-override",
+}
+
+//
+// bpf kernel programs
+//
+// bpf {
+//     name: "offload.o",
+//     srcs: ["offload.c"],
+//     cflags: [
+//         "-Wall",
+//         "-Werror",
+//     ],
+//     include_dirs: [
+//         "packages/modules/Connectivity/bpf_progs",
+//     ],
+// }
+

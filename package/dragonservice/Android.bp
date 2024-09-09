@@ -1,0 +1,49 @@
+cc_binary {
+    name: "dragonservice",
+    srcs: [
+        "DragonService.cpp",
+    ],
+    cppflags: [
+        "-Wall",
+    ],
+    shared_libs: [
+        "libnativehelper",
+        "liblog",
+        "libsst",
+        "libbase",
+        "libbinder",
+        "libhidlbase",
+        "libutils",
+        "dragonservice-aidl-interfaces-V1-cpp"
+    ],
+
+    export_shared_lib_headers: [
+        "libhidlbase",
+    ],
+
+    cflags: ["-Wno-unused-parameter"],
+    init_rc: ["dragonservice.rc"],
+}
+
+java_library {
+
+    name: "libawdragon",
+    srcs: [
+        "java/**/*.java",
+    ],
+    static_libs: [
+        "dragonservice-aidl-interfaces-V1-java",
+    ],
+    optimize: {
+        enabled: false,
+    },
+}
+
+aidl_interface {
+    name: "dragonservice-aidl-interfaces",
+    local_include_dir: "aidl",
+    srcs: [
+        "aidl/com/softwinner/IDragonService.aidl",
+    ],
+    versions: ["1"],
+}

@@ -1,0 +1,25 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+<!--    <dimen name="activity_horizontal_margin">16dp</dimen>-->
+<!--    <dimen name="activity_vertical_margin">16dp</dimen>-->
+
+<!--    <dimen name="calibrate_height">480dp</dimen>-->
+<!--    <dimen name="calibrate_c_width">145dp</dimen>-->
+<!--    <dimen name="calibrate_marginRight">90dp</dimen>-->
+<!--    <dimen name="calibrate_marginLeft">110dp</dimen>-->
+<!--    <dimen name="calibrate_margin2">45dp</dimen>-->
+<!--    <dimen name="min_height">80dp</dimen>-->
+<!--    <dimen name="keyboard_width">600dp</dimen>-->
+<!--    <dimen name="keyboard_height">400dp</dimen>-->
+<!--    <dimen name="keyboard_margin">2dp</dimen>-->
+
+<!--    <dimen name="normal_txt_size">28sp</dimen>-->
+<!--    <dimen name="seekbar_height">10dp</dimen>-->
+<!--    <dimen name="dialog_width">500dp</dimen>-->
+<!--    <dimen name="dialog_height">500dp</dimen>-->
+<!--    <dimen name="dialog_content_height">200dp</dimen>-->
+<!--    <dimen name="code_txt_size">30sp</dimen>-->
+
+    <dimen name="main_icon_size">80dp</dimen>
+
+</resources>

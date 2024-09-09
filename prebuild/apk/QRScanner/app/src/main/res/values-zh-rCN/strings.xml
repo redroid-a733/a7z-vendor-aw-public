@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">二维码扫描器</string>
+    <string name="qr_code_parse_type">类型</string>
+    <string name="qr_code_parse_url">URL</string>
+    <string name="qr_code_parse_password">密码</string>
+    <string name="qr_code_parse_title">标题</string>
+    <string name="qr_code_parse_description">描述</string>
+    <string name="qr_code_parse_start_time">开始时间</string>
+    <string name="qr_code_parse_end_time">结束时间</string>
+    <string name="qr_code_parse_organizer">组织者</string>
+    <string name="qr_code_parse_status">状态</string>
+    <string name="qr_code_parse_summary">概括</string>
+    <string name="qr_code_parse_address">地址</string>
+    <string name="qr_code_parse_subject">主题</string>
+    <string name="qr_code_parse_body">主体</string>
+    <string name="qr_code_parse_number">号码</string>
+    <string name="qr_code_parse_email">邮箱</string>
+    <string name="qr_code_parse_name">名字</string>
+    <string name="qr_code_parse_organization">组织</string>
+    <string name="qr_code_parse_phone">电话</string>
+    <string name="qr_code_parse_product">商品</string>
+    <string name="qr_code_parse_text">文本</string>
+    <string name="qr_code_parse_urls">URLS</string>
+    <string name="qr_code_parse_address_city">市</string>
+    <string name="qr_code_parse_address_state">州</string>
+    <string name="qr_code_parse_address_street">街道</string>
+    <string name="qr_code_parse_address_zip">邮编</string>
+    <string name="qr_code_parse_birth_date">出生日期</string>
+    <string name="qr_code_parse_document_type">档案类型</string>
+    <string name="qr_code_parse_expiry_date">到期日期</string>
+    <string name="qr_code_parse_first_name">名</string>
+    <string name="qr_code_parse_middle_name">中间名字</string>
+    <string name="qr_code_parse_last_name">姓</string>
+    <string name="qr_code_parse_gender">性别</string>
+    <string name="qr_code_parse_issue_date">发行日期</string>
+    <string name="qr_code_parse_issuing_country">发行国家</string>
+    <string name="qr_code_parse_license_number">许可证号码</string>
+    <string name="qr_code_parse_latitude">维度</string>
+    <string name="qr_code_parse_longitude">精度</string>
+    <string name="qr_code_parse_message">消息</string>
+    <string name="qr_code_parse_unknow">UNKNOW QR CODE</string>
+
+    <string name="qr_code_go_right_now">立即打开链接</string>
+    <string name="qr_code_open_flash">点击开启闪光灯</string>
+    <string name="qr_code_close_flash">点击关闭闪光灯</string>
+    <string name="qr_code_no_camera">该设备没有相机!</string>
+    <string name="qr_code_request_camera_permission">获取Camera权限</string>
+</resources>

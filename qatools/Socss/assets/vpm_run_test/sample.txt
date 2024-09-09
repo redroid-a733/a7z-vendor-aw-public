@@ -1,0 +1,14 @@
+
+vpm_run is a framework for testing VIPLite driver. 
+
+#You may put comment by starting with a '#'.
+#####################################################A separator makes the list clear.
+[network]
+/data/assets/network_binary.nb
+[input]
+/data/assets/input_0.dat
+[golden]
+/data/assets/alexnet_int8_output.dat
+#[output]   comment out [output] field to stop dumping output into a file.
+#./NN/test_out_alex.dat
+

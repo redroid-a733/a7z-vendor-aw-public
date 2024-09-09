@@ -1,0 +1,25 @@
+<resources>
+    <!--  配置的先后顺序从上到下   -->
+    <string name="DVRType">com.softwinner.dvr.restructure.settings.DVRType</string>
+    <string name="CameraFront">com.softwinner.dvr.restructure.settings.CameraFront</string>
+    <string name="CameraLeft">com.softwinner.dvr.restructure.settings.CameraLeft</string>
+    <string name="CameraRight">com.softwinner.dvr.restructure.settings.CameraRight</string>
+    <string name="CameraBack">com.softwinner.dvr.restructure.settings.CameraBack</string>
+    <string name="Lock">com.softwinner.dvr.restructure.settings.Lock</string>
+    <string name="AutoStart">com.softwinner.dvr.restructure.settings.AutoStart</string>
+    <string name="Sound">com.softwinner.dvr.restructure.settings.Sound</string>
+    <string name="BackStageRecord">com.softwinner.dvr.restructure.settings.BackStageRecord</string>
+    <string name="Mirror">com.softwinner.dvr.restructure.settings.Mirror</string>
+    <string name="PicturePath">com.softwinner.dvr.restructure.settings.PicturePath</string>
+    <string name="VideoPath">com.softwinner.dvr.restructure.settings.VideoPath</string>
+    <string name="PictureSize">com.softwinner.dvr.restructure.settings.PictureSize</string>
+    <string name="VideoFormat">com.softwinner.dvr.restructure.settings.VideoFormat</string>
+    <string name="VideoSize">com.softwinner.dvr.restructure.settings.VideoSize</string>
+    <string name="WaterMark">com.softwinner.dvr.restructure.settings.WaterMark</string>
+    <string name="WaterMarkString">com.softwinner.dvr.restructure.settings.WaterMarkString</string>
+    <string name="FrameRate">com.softwinner.dvr.restructure.settings.FrameRate</string>
+    <string name="BitRate">com.softwinner.dvr.restructure.settings.BitRate</string>
+    <string name="VideoRecDuring">com.softwinner.dvr.restructure.settings.VideoRecDuring</string>
+    <string name="PreAllocation">com.softwinner.dvr.restructure.settings.PreAllocation</string>
+    <string name="FormatSdcard">com.softwinner.dvr.restructure.settings.FormatSdcard</string>
+</resources>

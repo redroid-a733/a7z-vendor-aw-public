@@ -1,0 +1,6 @@
+allow shell sysfs_ntc:dir { search };
+allow shell sysfs_ntc:file { getattr };
+allow shell sysfs_ntc:file { read };
+allow shell sysfs:file { getattr };
+allow shell sysfs_ntc:file { open };
+allow shell ntcservice_exec:file { getattr };

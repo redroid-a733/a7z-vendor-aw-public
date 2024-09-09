@@ -1,0 +1,14 @@
+
+cc_prebuilt_binary {
+    name: "monkey_service",
+
+    srcs: ["monkey_service"],
+    init_rc: ["monkey_service.rc"],
+    required: ["monkey_black_list"],
+}
+
+prebuilt_etc {
+    name: "monkey_black_list",
+    owner: "monkey_service",
+    src: "monkey_black_list",
+}

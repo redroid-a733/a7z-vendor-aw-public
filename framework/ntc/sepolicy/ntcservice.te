@@ -1,0 +1,13 @@
+type ntcservice, domain;
+type ntcservice_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(ntcservice);
+typeattribute ntcservice coredomain;
+
+binder_use(ntcservice)
+binder_service(ntcservice)
+allow ntcservice servicemanager:binder { call transfer };
+allow ntcservice ntc_service:service_manager { add find };
+allow ntcservice sysfs_ntc:file {open read write};
+allow ntcservice sysfs_ntc:dir { search };
+allow ntcservice sysfs:dir { read open };
+allow ntcservice sysfs_batteryinfo:dir { search };

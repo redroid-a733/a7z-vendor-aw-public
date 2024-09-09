@@ -1,0 +1,249 @@
+cc_defaults {
+    name: "libopencv_defaults",
+    vendor_available: true,
+    export_include_dirs: [
+        "sdk/native/jni/include",
+    ],
+}
+
+cc_library_static {
+    name: "libopencv",
+    defaults: ["libopencv_defaults"],
+    whole_static_libs: [
+        "libcpufeatures",
+        "libopencv_core",
+        "libopencv_highgui",
+        "libopencv_imgproc",
+        "libopencv_imgcodecs",
+        "libtegra_hal",
+        "libittnotify",
+        "libIlmImf",
+        "liblibjpeg-turbo",
+        "liblibopenjp2",
+        "liblibpng",
+        "liblibwebp",
+        "liblibtiff",
+        "libz",
+    ],
+}
+
+cc_prebuilt_library_static {
+    name: "libopencv_core",
+    defaults: ["libopencv_defaults"],
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/staticlibs/armeabi-v7a/libopencv_core.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/staticlibs/arm64-v8a/libopencv_core.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libopencv_highgui",
+    defaults: ["libopencv_defaults"],
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/staticlibs/armeabi-v7a/libopencv_highgui.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/staticlibs/arm64-v8a/libopencv_highgui.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libopencv_imgproc",
+    defaults: ["libopencv_defaults"],
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/staticlibs/armeabi-v7a/libopencv_imgproc.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/staticlibs/arm64-v8a/libopencv_imgproc.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libopencv_imgcodecs",
+    defaults: ["libopencv_defaults"],
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/staticlibs/armeabi-v7a/libopencv_imgcodecs.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/staticlibs/arm64-v8a/libopencv_imgcodecs.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libtegra_hal",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/libtegra_hal.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/libtegra_hal.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libittnotify",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/libittnotify.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/libittnotify.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libcpufeatures",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/libcpufeatures.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/libcpufeatures.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "libIlmImf",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/libIlmImf.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/libIlmImf.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "liblibjpeg-turbo",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/liblibjpeg-turbo.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/liblibjpeg-turbo.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "liblibopenjp2",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/liblibopenjp2.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/liblibopenjp2.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "liblibpng",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/liblibpng.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/liblibpng.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "liblibwebp",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/liblibwebp.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/liblibwebp.a",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_static {
+    name: "liblibtiff",
+    vendor_available: true,
+    arch: {
+        arm: {
+            srcs: [
+                "sdk/native/3rdparty/libs/armeabi-v7a/liblibtiff.a",
+            ],
+        },
+        arm64: {
+            srcs: [
+                "sdk/native/3rdparty/libs/arm64-v8a/liblibtiff.a",
+            ],
+        },
+    },
+}
