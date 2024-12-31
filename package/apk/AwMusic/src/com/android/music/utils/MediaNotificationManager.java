@@ -139,8 +139,14 @@ public class MediaNotificationManager extends BroadcastReceiver {
                 filter.addAction(ACTION_PLAY);
                 filter.addAction(ACTION_PREV);
                 mService.registerReceiver(this, filter);
-                mService.startForeground(NOTIFICATION_ID, notification);
-                mStarted = true;
+                try {
+                    mService.startForeground(NOTIFICATION_ID, notification);
+                    mStarted = true;
+                } catch (Exception e) {
+                    mStarted = false;
+                    LogHelper.d(TAG, "exception happened");
+                    e.printStackTrace();
+                }
             }
     }
 

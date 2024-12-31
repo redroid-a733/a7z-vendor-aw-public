@@ -144,6 +144,7 @@ public class MediaPlaybackService extends MediaBrowserService implements Playbac
         if (startIntent != null) {
             String action = startIntent.getAction();
             String command = startIntent.getStringExtra(CMD_NAME);
+            LogHelper.d(TAG, "action = " + action + ", command = " + command);
             if (ACTION_CMD.equals(action)) {
                 if (CMD_PAUSE.equals(command)) {
                     if (mPlayback != null && mPlayback.isPlaying()) {
@@ -674,6 +675,14 @@ public class MediaPlaybackService extends MediaBrowserService implements Playbac
         mSession.setPlaybackState(stateBuilder.build());
 
         if (state == PlaybackState.STATE_PLAYING || state == PlaybackState.STATE_PAUSED) {
+            if (!mServiceStarted) {
+                if(Build.VERSION.SDK_INT >= 26){
+                    startForegroundService(new Intent(getApplicationContext(), MediaPlaybackService.class));
+                }else{
+                    startService(new Intent(getApplicationContext(), MediaPlaybackService.class));
+                }
+                mServiceStarted = true;
+            }
             mMediaNotificationManager.startNotification();
         }
     }

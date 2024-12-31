@@ -155,7 +155,6 @@ public class OneCameraDVR extends BaseDVR {
                 int mRecSubWidth = mFrontCamera.getRecSubWidth();
                 int mRecSubHeight = mFrontCamera.getRecSubHeight();
                 int mRecSubFrameRate = mFrontCamera.getSubFrameRate();
-                mFrameRate = mRecSubFrameRate;
                 int mRecSubVideoBitRate = mFrontCamera.getSubVideoBitRate();
                 int mAudioSource = mFrontCamera.getAudioSource();
                 int mAudioChannel = mFrontCamera.getAudioChannel();

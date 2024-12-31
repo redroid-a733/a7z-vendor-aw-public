@@ -19,14 +19,8 @@ public class SixCSICamera extends BaseCamera {
     private static final String TAG = "SixCSICamera";
 
     private static final int mVideoBitRate = 4 * 1000 * 1000;//码率
-    private static final int mFrameRate = 12;//G2D合成+VE缩放// 帧率 (保证同解1080p video流畅)
-    /* GPU合成显示时，不支持高德AR数据Scale*/
-    private static final int mFrameRateByGpu = 20;//GPU合成并缩放// 帧率 (保证同解1080p video流畅)
     private static final int mSubVideoBitRate = 1 * 1000 * 1000;
     private static final int mSubFrameRate = 12;//G2D合成+VE缩放 //子码流场景下帧率 (保证同解1080p video流畅)
-    /* GPU合成显示时，不支持高德AR数据Scale*/
-    private static final int mSubFrameRateByGpu = 15;//GPU合成并缩放 //子码流场景下帧率 (保证同解1080p video流畅)
-    private static final boolean mUseGpuCompose = false;
 
     public SixCSICamera(int index, int type) {
         super(index,type);
@@ -44,11 +38,8 @@ public class SixCSICamera extends BaseCamera {
             return false;
         }
 
-        if(mUseGpuCompose) {
-            mCamera = BaseCamera.open(mIndex, mCameraCount, mCameraWidth, mCameraHeight,3);
-        } else {
-            mCamera = BaseCamera.open(mIndex, mCameraCount, mCameraWidth, mCameraHeight);
-        }
+        mCamera = BaseCamera.open(mIndex, mCameraCount, mCameraWidth, mCameraHeight);
+
         if (mCamera == null) {
             Logger.e(TAG,"----openCamera----failed");
             return false;
@@ -117,21 +108,12 @@ public class SixCSICamera extends BaseCamera {
     }
 
     @Override
-    public int getFrameRate() {
-        if(mUseGpuCompose)
-            return mFrameRateByGpu;
-        return mFrameRate;
-    }
-
-    @Override
     public int getSubVideoBitRate() {
         return mSubVideoBitRate;
     }
 
     @Override
     public int getSubFrameRate() {
-        if(mUseGpuCompose)
-            return mSubFrameRateByGpu;
         return mSubFrameRate;
     }
 

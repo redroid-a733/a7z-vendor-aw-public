@@ -192,7 +192,7 @@ public class Playback implements AudioManager.OnAudioFocusChangeListener, OnComp
                     mCallback.onPlaybackStatusChanged(mState);
                 }
 
-            } catch (IOException ex) {
+            } catch (Exception ex) {
                 Log.e(TAG, ex + "Exception playing song");
                 if (mCallback != null) {
                     mCallback.onError(ex.getMessage());

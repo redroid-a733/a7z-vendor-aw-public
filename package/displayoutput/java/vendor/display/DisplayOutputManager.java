@@ -108,6 +108,8 @@ public abstract class DisplayOutputManager {
     public static final int DISPLAY_TVFORMAT_PAL_NC_SVIDEO       = 0x15;
     public static final int DISPLAY_TVFORMAT_PAL_NC_CVBS_SVIDEO  = 0x16;
     public static final int DISPLAY_TVFORMAT_1080P_24HZ_3D_FP    = 0x17;
+    public static final int DISPLAY_TVFORMAT_1280x1024P_60HZ   = 0x41;
+    public static final int DISPLAY_TVFORMAT_1024x768P_60HZ   = 0x42;
 
     public static final int DISPLAY_VGA_FORMAT_640x480P_60HZ     = 0x0;
     public static final int DISPLAY_VGA_FORMAT_800x600P_60HZ     = 0x1;

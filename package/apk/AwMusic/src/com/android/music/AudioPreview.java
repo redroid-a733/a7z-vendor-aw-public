@@ -418,6 +418,7 @@ public class AudioPreview
         switch (keyCode) {
             case KeyEvent.KEYCODE_HEADSETHOOK:
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
+            case KeyEvent.KEYCODE_DPAD_CENTER:
                 if (mPlayer.isPlaying()) {
                     mPlayer.pause();
                 } else {

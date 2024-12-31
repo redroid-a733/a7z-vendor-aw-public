@@ -7,7 +7,6 @@
     android:orientation="horizontal"
     android:background="@color/settings_bg"
     tools:context=".ui.activity.SettingsActivity">
-
     <!-- 左侧导航栏-->
     <com.softwinner.dvr.widget.BionIndicator
         android:id="@+id/settingsIndicator"

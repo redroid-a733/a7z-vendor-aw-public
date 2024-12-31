@@ -5,9 +5,17 @@
     <string name="button_text_setbootlogo">set BootLogo</string>
     <string name="button_text_setbootanimation">set BootAnimation</string>
     <string name="replace_boot_logo">Replace bootlogo</string>
+    <string name="paths_for_res">需要把资源放在下面位置</string>
+    <string name="path_for_boot_logo">开机logo放在：/storage/emulated/0/Download/bootlogo.png</string>
+    <string name="path_for_boot_anim">开机动画放在：/storage/emulated/0/Download/bootanimation.zip</string>
+    <string name="btn_replace_logo">替换开机图片</string>
+    <string name="btn_replace_anim">替换开机动画</string>
+
+
 
     <string-array name="boot_logo_animation_choices">
         <item>@string/button_text_setbootlogo</item>
+        <item>@string/button_text_setbootanimation</item>
     </string-array>
 
 </resources>

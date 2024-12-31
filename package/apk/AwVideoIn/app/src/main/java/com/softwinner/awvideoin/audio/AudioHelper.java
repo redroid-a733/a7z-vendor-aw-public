@@ -94,9 +94,10 @@ public class AudioHelper {
             }
         }
 
-        mAudioManager.setParameter(PARAM_AUDIO_DEVICE_IN_ACTIVE, "HDMIIN");
+        //mAudioManager.setParameter(PARAM_AUDIO_DEVICE_IN_ACTIVE, "HDMIIN");
+        //mDpAudioPatch.audioSource = findAudioDevicePort(AudioManager.DEVICE_IN_BUILTIN_MIC);
 
-        mDpAudioPatch.audioSource = findAudioDevicePort(AudioManager.DEVICE_IN_BUILTIN_MIC);
+        mDpAudioPatch.audioSource = findAudioDevicePort(AudioManager.DEVICE_IN_HDMI);
         AudioPortConfig sourceConfig = mDpAudioPatch.audioSource.buildConfig(48000, AudioFormat.CHANNEL_IN_STEREO,
                 AudioFormat.ENCODING_PCM_16BIT, null);
         mDpAudioPatch.audioSink = new ArrayList<>();

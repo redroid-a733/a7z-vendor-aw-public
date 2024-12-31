@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">AwMutipleChannelCamera</string>
+    <string name="toast_photo_save_success">照片已保存到sdcard</string>
+    <string name="toast_photo_save_fail">拍照失败</string>
+    <string name="toast_video_save_success">视频已保存到sdcard</string>
+    <string name="toast_video_save_fail">摄像失败</string>
+    <string name="hint_preview_info">预览框：左边为前摄，右边为后摄</string>
+    <string name="btn_capture">拍照</string>
+    <string name="btn_configuration">配置完成</string>
+    <string name="btn_video">录像</string>
+    <string name="text_resolution">分辨率：</string>
+    <string name="text_select_resolution">选择默认分辨率</string>
+    <string name="text_default_resolution">默认分辨率: %s</string>
+    <string name="text_input_camera_id1">输入第一个cameraId</string>
+    <string name="text_input_camera_id2">输入第二个cameraId</string>
+    <string name="hint_input_camera_id1">默认获取系统第一个cameraId</string>
+    <string name="hint_input_camera_id2">默认获取系统第二个cameraId</string>
+</resources>

@@ -1,0 +1,21 @@
+android_app {
+    name: "AutoEffect",
+    srcs: ["app/src/main/**/*.kt"],
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    manifest: "app/src/main/AndroidManifest.xml",
+    resource_dirs: ["app/src/main/res"],
+    static_libs: [
+        "androidx.core_core",
+        "androidx.appcompat_appcompat",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.preference_preference",
+        "com.google.android.material_material",
+    ],
+
+    optimize: {
+        //enabled: false,
+        proguard_flags_files: ["app/proguard-rules.pro"],
+    },
+}

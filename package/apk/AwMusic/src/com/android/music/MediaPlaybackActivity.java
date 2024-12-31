@@ -687,7 +687,8 @@ public class MediaPlaybackActivity
             int progress = (int) (1000 * pos / duration);
             mProgress.setProgress(progress);
 
-            if (mediaController.getPlaybackState().getState() == PlaybackState.STATE_PLAYING) {
+            if (mediaController.getPlaybackState() != null &&
+                    mediaController.getPlaybackState().getState() == PlaybackState.STATE_PLAYING) {
                 mCurrentTime.setVisibility(View.VISIBLE);
             } else {
                 // blink the counter

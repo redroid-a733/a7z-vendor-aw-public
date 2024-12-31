@@ -1,0 +1,24 @@
+LOCAL_PATH:= $(call my-dir)
+
+include $(CLEAR_VARS)
+LOCAL_USE_AAPT2 := true
+
+LOCAL_MODULE_TAGS := optional
+LOCAL_PACKAGE_NAME := AwMutipleChannelCamera
+LOCAL_PRIVATE_PLATFORM_APIS := true
+LOCAL_MULTILIB=32
+LOCAL_STATIC_ANDROID_LIBRARIES := \
+    android-support-v4 \
+    android-support-v7-appcompat \
+    android-support-v13 \
+    android-support-design \
+
+LOCAL_SRC_FILES := $(call all-java-files-under, app/src/main)
+LOCAL_MANIFEST_FILE := app/src/main/AndroidManifest.xml
+LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/app/src/main/res
+
+LOCAL_CERTIFICATE := platform
+
+LOCAL_DEX_PREOPT := false
+LOCAL_PROGUARD_ENABLED := disabled
+include $(BUILD_PACKAGE)

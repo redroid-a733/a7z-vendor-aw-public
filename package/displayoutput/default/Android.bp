@@ -11,7 +11,7 @@ cc_binary {
         "libbinder_ndk",
         "libhidlbase",
         "vendor.display.output-V2-ndk",
-        "vendor.display.config@1.0",
+        "vendor.display.config-V1-ndk",
     ],
     srcs: [
         "DisplayOutputManagerService.cpp",

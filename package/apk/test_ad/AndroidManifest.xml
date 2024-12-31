@@ -44,6 +44,10 @@
                 android:value="com.android.settings.category.ia.display" />
         </activity>
 
+        <activity
+            android:name="com.softwinner.testad.TestActivity"
+            android:exported="true">
+        </activity>
     </application>
 
 </manifest>

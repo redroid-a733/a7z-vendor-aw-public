@@ -19,11 +19,9 @@ public class FourCSICamera extends BaseCamera {
     private static final String TAG = "FourCSICamera";
 
     private static final int mVideoBitRate = 4 * 1000 * 1000;//码率
-    private static final int mFrameRate = 12;//G2D合成+VE缩放// 帧率 (保证同解1080p video流畅)
     /* GPU合成显示时，不支持高德AR数据Scale*/
     private static final int mFrameRateByGpu = 20;//GPU合成并缩放// 帧率 (保证同解1080p video流畅)
     private static final int mSubVideoBitRate = 1 * 1000 * 1000;
-    private static final int mSubFrameRate = 12;//G2D合成+VE缩放 //子码流场景下帧率 (保证同解1080p video流畅)
     /* GPU合成显示时，不支持高德AR数据Scale*/
     private static final int mSubFrameRateByGpu = 15;//GPU合成并缩放 //子码流场景下帧率 (保证同解1080p video流畅)
     private static final boolean mUseGpuCompose = false;
@@ -118,7 +116,7 @@ public class FourCSICamera extends BaseCamera {
     public int getFrameRate() {
         if(mUseGpuCompose)
             return mFrameRateByGpu;
-        return mFrameRate;
+        return super.getFrameRate();
     }
 
     @Override
@@ -130,7 +128,7 @@ public class FourCSICamera extends BaseCamera {
     public int getSubFrameRate() {
         if(mUseGpuCompose)
             return mSubFrameRateByGpu;
-        return mSubFrameRate;
+        return super.getSubFrameRate();
     }
 
     @Override

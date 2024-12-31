@@ -82,7 +82,7 @@ public class ArtistAlbumBrowserActivity extends ExpandableListActivity {
 
         // Init expandable list
         ExpandableListView lv = getExpandableListView();
-        lv.setTextFilterEnabled(true);
+        //lv.setTextFilterEnabled(true);
         mAdapter = (ArtistAlbumListAdapter) getLastNonConfigurationInstance();
         if (mAdapter == null) {
             // Log.i("@@@", "starting query");

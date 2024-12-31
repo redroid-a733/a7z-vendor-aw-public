@@ -13,7 +13,9 @@ import com.softwinner.dvr.widget.BionIndicator;
 import com.softwinner.dvr.widget.VerticalViewPager;
 import com.softwinner.dvr.util.FileUtils;
 import android.util.Log;
+import android.support.v7.widget.Toolbar;
 
+import android.view.View;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,6 +33,7 @@ public class FileActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_file);
         init();
+        detectSupportToolBar();
     }
 
     private void init() {

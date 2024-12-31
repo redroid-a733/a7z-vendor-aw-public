@@ -17,7 +17,17 @@
 #pragma once
 
 #include <aidl/vendor/display/output/BnDisplayOutputManager.h>
-#include <vendor/display/config/1.0/IDisplayConfig.h>
+#include <aidl/vendor/display/config/IDisplayConfig2.h>
+#include <aidl/vendor/display/config/DisplayPortType.h>
+#include <aidl/vendor/display/config/PixelFormat.h>
+#include <aidl/vendor/display/config/AspectRatio.h>
+#include <aidl/vendor/display/config/Dataspace.h>
+#include <aidl/vendor/display/config/LayerMode.h>
+#include <aidl/vendor/display/config/EnhanceItem.h>
+#include <aidl/vendor/display/config/ScreenMargin.h>
+#include <aidl/vendor/display/config/SNRInfo.h>
+#include <aidl/vendor/display/config/HdcpAuthorizedStatus.h>
+#include <aidl/vendor/display/config/HdcpLevel.h>
 
 namespace aidl {
 namespace vendor {
@@ -25,7 +35,7 @@ namespace display {
 namespace output {
 
 using ::android::sp;
-using ::vendor::display::config::V1_0::IDisplayConfig;
+using ::aidl::vendor::display::config::IDisplayConfig2;
 
 class DisplayOutputManagerService : public BnDisplayOutputManager {
   ::ndk::ScopedAStatus debug(bool in_on) override;
@@ -80,7 +90,7 @@ public:
 
 private:
     int mState;
-    sp<IDisplayConfig> mDisplayConfig;
+    std::shared_ptr<IDisplayConfig2> mDisplayConfig;
     bool DEBUG_ON = false;
     int mPlatform = 0;   //0:default 1:homlet
     int mCurrentSdkVersion = 0;

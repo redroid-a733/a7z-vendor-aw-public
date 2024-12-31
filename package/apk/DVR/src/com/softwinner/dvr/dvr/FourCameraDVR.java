@@ -23,9 +23,9 @@ public class FourCameraDVR extends BaseDVR {
     private static final String TAG = "FourCameraDVR";
 
     private static final int VideoBitRate = 2 * 1000 * 1000;//码率
-    private static final int FrameRate = 12;//帧率 (4路编码/不支持同时解码)
+    // private static final int FrameRate = 12;//帧率 (4路编码/不支持同时解码)
     private static final int SubVideoBitRate = 2 * 1000 * 1000;
-    private static final int SubFrameRate = 12;//帧率 (8路编码/不支持同时解码)
+    // private static final int SubFrameRate = 12;//帧率 (8路编码/不支持同时解码)
 
     private boolean mDoubleStreamSwitch = false;
     private boolean mSubStreamSwitch = false;
@@ -160,8 +160,8 @@ public class FourCameraDVR extends BaseDVR {
         boolean ret = false;
         int mWidth = iCamera.getRecWidth();
         int mHeight = iCamera.getRecHeight();
-        int mFrameRate = FrameRate;
-        int mVideoBitRate = VideoBitRate;
+        int mFrameRate = iCamera.getFrameRate();
+        int mVideoBitRate = iCamera.getVideoBitRate();
         int mAudioSampleRate = iCamera.getAudioSampleRate();
         final String recordFile = getVideoFile(cameraType);
         Logger.i(TAG, "-initRecorder---file:" + recordFile);
@@ -192,7 +192,7 @@ public class FourCameraDVR extends BaseDVR {
                 }
                 int mRecSubWidth = iCamera.getRecSubWidth();
                 int mRecSubHeight = iCamera.getRecSubHeight();
-                int mRecSubFrameRate = SubFrameRate;
+                int mRecSubFrameRate = iCamera.getSubFrameRate();
                 mFrameRate = mRecSubFrameRate;
                 int mRecSubVideoBitRate = SubVideoBitRate;
                 int mAudioSource = iCamera.getAudioSource();

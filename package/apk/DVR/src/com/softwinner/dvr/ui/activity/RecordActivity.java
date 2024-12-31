@@ -119,6 +119,7 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
         initData();
         setContentView(R.layout.activity_record);
         Logger.i(TAG, "-------------onCreate");
+        detectSupportToolBar();
     }
 
     private void initData() {

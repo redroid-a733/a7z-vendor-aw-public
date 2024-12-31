@@ -1,0 +1,17 @@
+android_app {
+    name: "AwMutipleChannelCamera",
+    srcs: ["app/src/main/**/*.java"],
+    resource_dirs: ["app/src/main/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+    static_libs: [
+        "android-support-v4",
+        "android-support-v7-appcompat",
+        "android-support-v7-appcompat",
+        "android-support-design"
+    ],
+    sdk_version: "current",
+    product_specific: true,
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+}

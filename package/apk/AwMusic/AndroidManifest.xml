@@ -60,6 +60,7 @@
         <!-- Main Activity -->
         <activity android:name="com.softwinner.music.MusicBrowserActivity"
                   android:theme="@android:style/Theme.NoTitleBar"
+                  android:launchMode="singleTask"
                   android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -206,6 +207,7 @@
 
         <service android:name="com.softwinner.music.MediaPlaybackService"
                  android:exported="true"
+                 android:foregroundServiceType="mediaPlayback"
                  android:label="Android Open Source Music Player">
             <intent-filter>
                 <action android:name="android.media.browse.MediaBrowserService" />

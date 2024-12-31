@@ -235,6 +235,9 @@ public class TrackBrowserActivity extends ListActivity implements MusicApp.Mount
         // by clearing its DatasetObservers, which setListAdapter(null) does.
         setListAdapter(null);
         mBrowseListAdapter = null;
+        if(mMediaBrowser != null && mMediaBrowser.isConnected()){
+            mMediaBrowser.disconnect();
+        }
         super.onDestroy();
     }
 

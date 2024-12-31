@@ -18,6 +18,8 @@
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android/binder_manager.h>
+#include <android/binder_process.h>
 #include <log/log.h>
 
 namespace aidl {
@@ -25,19 +27,18 @@ namespace vendor {
 namespace display {
 namespace output {
 
-using ::vendor::display::config::V1_0::DisplayPortType;
-using ::vendor::display::config::V1_0::PixelFormat;
-using ::vendor::display::config::V1_0::AspectRatio;
-using ::vendor::display::config::V1_0::Dataspace;
-using ::vendor::display::config::V1_0::LayerMode;
-using ::vendor::display::config::V1_0::EnhanceItem;
-using ::vendor::display::config::V1_0::ScreenMargin;
-using ::vendor::display::config::V1_0::SNRInfo;
-using ::vendor::display::config::V1_0::SNRFeatureMode;
-using ::vendor::display::config::V1_0::HdcpAuthorizedStatus;
-using ::vendor::display::config::V1_0::HdcpLevel;
+using ::aidl::vendor::display::config::DisplayPortType;
+using ::aidl::vendor::display::config::PixelFormat;
+using ::aidl::vendor::display::config::AspectRatio;
+using ::aidl::vendor::display::config::Dataspace;
+using ::aidl::vendor::display::config::LayerMode;
+using ::aidl::vendor::display::config::EnhanceItem;
+using ::aidl::vendor::display::config::ScreenMargin;
+using ::aidl::vendor::display::config::SNRInfo;
+using ::aidl::vendor::display::config::SNRFeatureMode;
+using ::aidl::vendor::display::config::HdcpAuthorizedStatus;
+using ::aidl::vendor::display::config::HdcpLevel;
 
-using ::android::hardware::Return;
 
 using namespace android;
 
@@ -108,37 +109,30 @@ static const char* kRepluginExternalOrientationProperty = "persist.vendor.displa
 int DisplayOutputManagerService::_getType(int32_t display){
     DisplayPortType type = DisplayPortType::DISPLAY_PORT_NONE;
     if (mDisplayConfig != nullptr) {
-        type = mDisplayConfig->getDisplayPortType(display);
+        mDisplayConfig->getDisplayPortType(display, &type);
     }
     LOGD("_getType type=%s", toString(type).c_str());
     return (int)type;
 }
 
 int DisplayOutputManagerService::_getMode(int32_t display){
-    int error = -1;
-    int activeMode;
-    std::function<void(int32_t, uint32_t)> cb = [&](int32_t err, uint32_t mode) {
-        error = err;
-        activeMode = mode;
-        LOGD("_getMode err=%d, mode=%d", err, mode);
-    };
-
+    int activeMode = 0;
     if (mDisplayConfig != nullptr) {
-        Return<void> ret = mDisplayConfig->getActiveMode(display, cb);
+        mDisplayConfig->getActiveMode(display, &activeMode);
     }
-    if (error == 0)
-        return activeMode;
+    LOGD("_getMode mode=%d", activeMode);
     return -1;
 
 }
 
 int DisplayOutputManagerService::_setMode(int display, int fmt) {
-    int ret = ERROR;
+    int result = ERROR;
     if (mDisplayConfig != nullptr) {
-        ret = mDisplayConfig->setActiveMode(display, fmt);
+        mDisplayConfig->setActiveMode(display, fmt, &result);
     }
-    LOGD("_setMode display=%d mode=%d ret=%d", display, fmt, ret);
-    return ret;
+    LOGD("_setMode display=%d mode=%d ret=%d", display, fmt, result);
+
+    return result;
 }
 
 ::ndk::ScopedAStatus DisplayOutputManagerService::getDisplayOutput(
@@ -191,10 +185,10 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int32_t in_display, int32_t* _aidl_return) {
     PixelFormat fmt = PixelFormat::PIXEL_FORMAT_AUTO;
     if (mDisplayConfig != nullptr) {
-        fmt = mDisplayConfig->getPixelFormat(in_display);
+        mDisplayConfig->getPixelFormat(in_display, &fmt);
     }
-    *_aidl_return = (int)fmt;
     LOGD("getDisplayOutputPixelFormat type=%s", toString(fmt).c_str());
+    *_aidl_return = (int)fmt;
     return ndk::ScopedAStatus::ok();
 }
 
@@ -202,7 +196,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int32_t in_display, int32_t in_value, int32_t* _aidl_return) {
     int ret = ERROR;
     if (mDisplayConfig != nullptr) {
-        ret = mDisplayConfig->setPixelFormat(in_display, (PixelFormat)in_value);
+        mDisplayConfig->setPixelFormat(in_display, (PixelFormat) in_value, &ret);
     }
     *_aidl_return = ret;
     LOGD("setDisplayEdge display=%d value=%d ret=%d", in_display, in_value, ret);
@@ -220,9 +214,9 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int32_t in_display, int32_t* _aidl_return) {
     Dataspace value = Dataspace::DATASPACE_MODE_AUTO;
     if (mDisplayConfig != nullptr) {
-        value = mDisplayConfig->getDataspaceMode(in_display);
+        mDisplayConfig->getDataspaceMode(in_display, &value);
     }
-    *_aidl_return = (int)value;
+    *_aidl_return = (int) value;
     LOGD("getDisplayOutputDataspaceMode type=%s", toString(value).c_str())
     return ndk::ScopedAStatus::ok();
 }
@@ -230,7 +224,8 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int32_t in_display, int32_t in_value, int32_t* _aidl_return) {
     int ret = ERROR;
     if (mDisplayConfig != nullptr) {
-        ret = mDisplayConfig->setDataspaceMode(in_display, (Dataspace)in_value);
+        mDisplayConfig->setDataspaceMode(in_display,
+                                                                       (Dataspace) in_value, &ret);
     }
     *_aidl_return = ret;
     LOGD("setDisplayOutputDataspaceMode display=%d value=%d ret=%d", in_display, in_value, ret);
@@ -242,13 +237,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     bool ret = false;
     std::vector<int32_t> hdmiModes;
     if (mDisplayConfig != nullptr) {
-        mDisplayConfig->getSupportedModes(in_display, [&](const auto &list){
-            size_t count = list.size();
-            LOGD("getSupportedModes size=%d", (int)count);
-            for (size_t i=0 ; i < count; i++) {
-                hdmiModes.push_back(list[i]);
-            }
-        });
+        mDisplayConfig->getSupportedModes(in_display, &hdmiModes);
     }
     if (0 < std::count(hdmiModes.begin(), hdmiModes.end(), in_mode)) {
         ret = true;
@@ -260,13 +249,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
 ::ndk::ScopedAStatus DisplayOutputManagerService::getSupportModes(
     int32_t in_display, int32_t in_type, std::vector<int32_t>* _aidl_return) {
     if (mDisplayConfig != nullptr) {
-        mDisplayConfig->getSupportedModes(in_display, [&](const auto &list){
-            size_t count = list.size();
-            LOGD("getSupportedModes size=%d", (int)count);
-            for (size_t i=0 ; i < count; i++) {
-                (*_aidl_return).push_back(list[i]);
-            }
-        });
+        mDisplayConfig->getSupportedModes(in_display, _aidl_return);
     }
     LOGD("getSupportModes display=%d type=%d", in_display, in_type);
     return ndk::ScopedAStatus::ok();
@@ -291,7 +274,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
         mHdmiFullscreen = in_full;
 //        ret = mDisplayConfig->setDisplayArgs(in_display, HIDL_SETVIDEORATIO, 0, in_full ? 2 : 0);
 //    } else {
-        ret = mDisplayConfig->setAspectRatio(in_display, (AspectRatio)(in_full ? 2 : 0));
+        mDisplayConfig->setAspectRatio(in_display, (AspectRatio)(in_full ? 2 : 0), &ret);
 //    }
     *_aidl_return = ret;
     LOGD("setHdmiFullscreen display=%d value=%d ret=%d", in_display, in_full?1:0, ret);
@@ -303,7 +286,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int ret = 0;
     bool support = false;
     if (mDisplayConfig != nullptr) {
-        support = mDisplayConfig->supported3D(in_display);
+        mDisplayConfig->supported3D(in_display ,&support);
         ret = support ? 1 : 0;
     }
     *_aidl_return = ret;
@@ -316,7 +299,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     if (mPlatform == DEFAULT) {
         value = (LayerMode)mCurrent3DMode;
     } else {
-        value = mDisplayConfig->get3DLayerMode(in_display);
+        mDisplayConfig->get3DLayerMode(in_display, &value);
     }
     *_aidl_return = (int)value;
     LOGD("getDisplay3DMode display=%d value=%d", in_display, value);
@@ -329,9 +312,9 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int ret = ERROR;
     if (mPlatform == DEFAULT) {
         mCurrent3DMode = in_mode;
-        ret = mDisplayConfig->setDisplayArgs(in_display, HIDL_SET3D_MODE, in_mode, 0);
+        mDisplayConfig->setDisplayArgs(in_display, HIDL_SET3D_MODE, in_mode, 0, &ret);
     } else {
-        ret = mDisplayConfig->set3DLayerMode(in_display, (LayerMode)in_mode);
+        mDisplayConfig->set3DLayerMode(in_display, (LayerMode)in_mode, &ret);
     }
     *_aidl_return = ret;
     LOGD("setDisplay3DMode display=%d value=%d,%d ret=%d",
@@ -350,15 +333,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
 ::ndk::ScopedAStatus DisplayOutputManagerService::getDisplayMargin(
     int32_t in_display, std::vector<int32_t>* _aidl_return) {
     ScreenMargin margin;
-    std::function<void(ScreenMargin)> cb = [&](ScreenMargin screen) {
-        margin.left = screen.left;
-        margin.right = screen.right;
-        margin.top = screen.top;
-        margin.bottom = screen.bottom;
-        LOGD("getDisplayMargin:%d,%d,%d,%d",
-            screen.right, screen.right, screen.top, screen.bottom);
-    };
-    Return<void> ret = mDisplayConfig->getScreenMargin(in_display, cb);
+    mDisplayConfig->getScreenMargin(in_display, &margin);
     (*_aidl_return).push_back(margin.left);
     (*_aidl_return).push_back(margin.right);
     (*_aidl_return).push_back(margin.top);
@@ -374,7 +349,7 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     ScreenMargin margin;;
     margin.left = margin.right  = in_margin_x;
     margin.top  = margin.bottom = in_margin_y;
-    ret = mDisplayConfig->setScreenMargin(in_display, margin);
+    mDisplayConfig->setScreenMargin(in_display, margin, &ret);
     *_aidl_return = ret;
     LOGD("setDisplayMargin display=%d value=%d,%d ret=%d",
         in_display, in_margin_x, in_margin_y, ret);
@@ -399,11 +374,16 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
 ::ndk::ScopedAStatus DisplayOutputManagerService::getEnhanceComponent(
     int32_t in_display, int32_t in_type, int32_t* _aidl_return) {
     int value = 0;
-    int enhance_mode  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_MODE], -1);
+    if (in_type >= maxEnhanceCount) {
+        *_aidl_return = 0;
+        ALOGE("getEnhanceComponent type(%d) not support", in_type);
+        return ndk::ScopedAStatus::ok();
+    }
+    int enhance_mode  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_MODE], -1);
     if (enhance_mode != -1) {
-        value  = base::GetIntProperty(property_list_[in_type], 50);
+        value  = ::android::base::GetIntProperty(property_list_[in_type], 50);
     } else if (mDisplayConfig != nullptr) {
-        value = mDisplayConfig->getEnhanceComponent(in_display, (EnhanceItem)in_type);
+        mDisplayConfig->getEnhanceComponent(in_display, (EnhanceItem)in_type, &value);
     }
     *_aidl_return = value;
     LOGD("getEnhanceComponent display=%d type=%s value=%d",
@@ -419,23 +399,23 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
             && mBlackWhiteMode) {
             LOGD("setEnhanceComponent ENHANCE_SATURATION fail for in BlackWhite mode");
         } else {
-            ret = mDisplayConfig->setEnhanceComponent(in_display, (EnhanceItem)in_type, in_value);
-
+            mDisplayConfig->setEnhanceComponent(in_display, (EnhanceItem)in_type, in_value, &ret);
+            LOGD("setEnhanceComponent2 display=%d type = %s value=%d ret=%d",in_display, toString((EnhanceItem)in_type).c_str(), in_value, ret);
             if ((EnhanceItem)in_type == EnhanceItem::ENHANCE_MODE && in_value > 0) {
-                int bright  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_BRIGHT], 50);
-                int contrast  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_CONTRAST], 50);
-                int saturation  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_SATURATION], 50);
+                int bright  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_BRIGHT], 50);
+                int contrast  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_CONTRAST], 50);
+                int saturation  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_SATURATION], 50);
 
-                mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_BRIGHT, bright);
-                mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_CONTRAST, contrast);
-                mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_SATURATION, saturation);
+                mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_BRIGHT, bright, &ret);
+                mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_CONTRAST, contrast, &ret);
+                mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_SATURATION, saturation, &ret);
                 LOGD("setEnhanceComponent recover bright=%d, contrast=%d, saturation=%d", bright, contrast, saturation);
             }
 
             if (!ret && mPlatform == DEFAULT) {
-            std::stringstream ss;
-            ss << in_value;
-            base::SetProperty(property_list_[in_type], ss.str());
+                std::stringstream ss;
+                ss << in_value;
+                ::android::base::SetProperty(property_list_[in_type], ss.str());
             }
         }
     }
@@ -460,13 +440,13 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     if (mEnhanceSave) {
         std::stringstream ss;
         ss << in_on;
-        base::SetProperty(kBlackWhiteModeProperty, ss.str());
+        ::android::base::SetProperty(kBlackWhiteModeProperty, ss.str());
     }
-    int value = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_SATURATION], 50);
+    int value = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_SATURATION], 50);
     if (mBlackWhiteMode) {
         value = 0;
     }
-    ret = mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SATURATION, value);
+    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SATURATION, value, &ret);
     *_aidl_return = ret;
     LOGD("setBlackWhiteMode display=%d value=%d ret=%d", in_display, (int)in_on, ret);
     return ndk::ScopedAStatus::ok();
@@ -485,16 +465,16 @@ int DisplayOutputManagerService::_setMode(int display, int fmt) {
     int ret = ERROR;
     if (mDisplayConfig != nullptr) {
         if (mCurrentSdkVersion < ANDROID_T_API_LEVEL) {
-            ret = mDisplayConfig->setDisplayArgs(in_display, HIDL_SML_MODE_CMD, 0, in_value);
+            mDisplayConfig->setDisplayArgs(in_display, HIDL_SML_MODE_CMD, 0, in_value, &ret);
         } else {
-            ret = mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_SMART_BACKLIGHT, in_value);
+            mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_SMART_BACKLIGHT, in_value, &ret);
         }
 
         if (!ret && mEnhanceSave) {
             mSmartBacklightMode = in_value;
             std::stringstream ss;
             ss << in_value;
-            base::SetProperty(kSmartBacklightProperty, ss.str());
+            ::android::base::SetProperty(kSmartBacklightProperty, ss.str());
         }
     }
     *_aidl_return = ret;
@@ -511,12 +491,14 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
         /* 0 ~ 200 */
         value *= 2;
     }
+    int ret = ERROR;
     if (mPlatform == DEFAULT && mCurrentSdkVersion < ANDROID_T_API_LEVEL) {
-        return mDisplayConfig->setDisplayArgs(in_display,
-            HIDL_COLOR_TEMPERATURE_CMD, COLOR_TEMPERATURE_ATTR, value);
+        mDisplayConfig->setDisplayArgs(in_display,
+            HIDL_COLOR_TEMPERATURE_CMD, COLOR_TEMPERATURE_ATTR, value, &ret);
     } else {
-        return mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_COLOR_TEMPERATURE, value);
+        mDisplayConfig->setEnhanceComponent(in_display, EnhanceItem::ENHANCE_COLOR_TEMPERATURE, value, &ret);
     }
+    return ret;
 }
 
 ::ndk::ScopedAStatus DisplayOutputManagerService::getReadingMode(
@@ -534,7 +516,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     if (mEnhanceSave) {
         std::stringstream ss;
         ss << in_on;
-        base::SetProperty(kReadingModeProperty, ss.str());
+        ::android::base::SetProperty(kReadingModeProperty, ss.str());
     }
     ret = __setColorTemperature(in_display);
     *_aidl_return = ret;
@@ -558,7 +540,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     if (mEnhanceSave) {
         std::stringstream ss;
         ss << in_value;
-        base::SetProperty(kColorTemperatureProperty, ss.str());
+        ::android::base::SetProperty(kColorTemperatureProperty, ss.str());
     }
     ret = __setColorTemperature(in_display);
     *_aidl_return = ret;
@@ -570,7 +552,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int32_t in_display, bool* _aidl_return) {
     bool support = false;
     if (mDisplayConfig != nullptr) {
-        support = mDisplayConfig->supportedSNRSetting(in_display);
+        mDisplayConfig->supportedSNRSetting(in_display, &support);
     }
     *_aidl_return = (int)support;
     LOGD("supportedSNRSetting support=%s", support ? "true" : "false");
@@ -583,10 +565,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int error = -1;
     SNRInfo info;
     if (mDisplayConfig != nullptr) {
-        mDisplayConfig->getSNRInfo(in_display, [&](int32_t ret, const SNRInfo& input){
-            error = ret;
-            info = input;
-        });
+        mDisplayConfig->getSNRInfo(in_display, &info);
     }
 
     if (error == 0) {
@@ -602,10 +581,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int error = -1;
     SNRInfo info;
     if (mDisplayConfig != nullptr) {
-        mDisplayConfig->getSNRInfo(in_display, [&](int32_t ret, const SNRInfo& input){
-            error = ret;
-            info = input;
-        });
+        mDisplayConfig->getSNRInfo(in_display,&info);
     }
 
     if (error == 0) {
@@ -628,7 +604,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     info.u = in_ustrength;
     info.v = in_vstrength;
     if (mDisplayConfig != nullptr) {
-        ret = mDisplayConfig->setSNRInfo(in_display, info);
+        mDisplayConfig->setSNRInfo(in_display, info, &ret);
     }
     *_aidl_return = ret;
     LOGD("setSNRConfig display=%d value=%d,%d,%d,%d ret=%d",
@@ -641,7 +617,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int32_t in_display, int32_t* _aidl_return) {
     int value = -1;
     if (mDisplayConfig != nullptr) {
-        value = mDisplayConfig->getHDMINativeMode(in_display);
+        mDisplayConfig->getHDMINativeMode(in_display, &value);
     }
     *_aidl_return = value;
     LOGD("getHdmiNativeMode value=%d", value);
@@ -652,7 +628,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int32_t in_display, int32_t* _aidl_return) {
     int value = -1;
     if (mDisplayConfig != nullptr) {
-        value = mDisplayConfig->getHdmiUserSetting(in_display);
+        mDisplayConfig->getHdmiUserSetting(in_display, &value);
     }
     *_aidl_return = value;
     LOGD("getHdmiUserSetting value=%d", value);
@@ -663,7 +639,7 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     bool enable, int32_t* _aidl_return) {
     int value = -1;
     if (mDisplayConfig != nullptr) {
-        value = mDisplayConfig->configHdcp(enable);
+        mDisplayConfig->configHdcp(enable, &value);
     }
     *_aidl_return = value;
     LOGD("configHdcp ret=%d", value);
@@ -674,10 +650,10 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int32_t* _aidl_return) {
     HdcpLevel value = HdcpLevel::HDCP_UNKNOWN;
     if (mDisplayConfig != nullptr) {
-        value = mDisplayConfig->getConnectedHdcpLevel();
+        mDisplayConfig->getConnectedHdcpLevel(&value);
     }
     *_aidl_return = (int)value;
-    LOGD("getConnectedHdcpLevel value=%s", ::vendor::display::config::V1_0::toString(value).c_str());
+    LOGD("getConnectedHdcpLevel value=%s", ::aidl::vendor::display::config::toString(value).c_str());
     return ndk::ScopedAStatus::ok();
 }
 
@@ -685,10 +661,10 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int32_t* _aidl_return) {
     HdcpAuthorizedStatus status = HdcpAuthorizedStatus::ERROR;
     if (mDisplayConfig != nullptr) {
-        status = mDisplayConfig->getAuthorizedStatus();
+        mDisplayConfig->getAuthorizedStatus(&status);
     }
     *_aidl_return = (int)status;
-    LOGD("getAuthorizedStatus value=%s", ::vendor::display::config::V1_0::toString(status).c_str());
+    LOGD("getAuthorizedStatus value=%s", ::aidl::vendor::display::config::toString(status).c_str());
     return ndk::ScopedAStatus::ok();
 }
 
@@ -698,13 +674,13 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     switch(type) {
         case E_EXTERNAL_FULL:
             if (value < 0 || value > 1) break;
-            base::SetProperty(kRepluginExternalFullProperty, std::to_string(value));
+            ::android::base::SetProperty(kRepluginExternalFullProperty, std::to_string(value));
             break;
         case E_EXTERNAL_ORIENTATION:
-            base::SetProperty(kRepluginExternalOrientationProperty, std::to_string(value));
+            ::android::base::SetProperty(kRepluginExternalOrientationProperty, std::to_string(value));
             break;
     }
-    ret = mDisplayConfig->forceRepluginExternalDisplay();
+    mDisplayConfig->forceRepluginExternalDisplay(&ret);
 
     *_aidl_return = ret;
     LOGD("setRepluginExternalDisplay ret=%d", ret);
@@ -715,10 +691,10 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     int value = ERROR;
     switch(type) {
         case E_EXTERNAL_FULL:
-            value = base::GetIntProperty(kRepluginExternalFullProperty, 0);
+            value = ::android::base::GetIntProperty(kRepluginExternalFullProperty, 0);
             break;
         case E_EXTERNAL_ORIENTATION:
-            value = base::GetIntProperty(kRepluginExternalOrientationProperty, 0);
+            value = ::android::base::GetIntProperty(kRepluginExternalOrientationProperty, 0);
             break;
     }
     *_aidl_return = value;
@@ -727,51 +703,58 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
 }
 
 void DisplayOutputManagerService::initDefaultPlatform() {
+    int ret = ERROR;
     int value = -1;
-    mCurrentSdkVersion = base::GetIntProperty(PROPERTY_ANDROID_API_LEVEL, 0);
-    value  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_MODE], -1);
+    mCurrentSdkVersion = ::android::base::GetIntProperty(PROPERTY_ANDROID_API_LEVEL, 0);
+    value  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_MODE], -1);
     if (value != -1) {
-        mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_MODE, value);
+        mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_MODE, value, &ret);
     }
 
-    value  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_BRIGHT], 50);
-    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_BRIGHT, value);
-    value  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_CONTRAST], 50);
-    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_CONTRAST, value);
-    value  = base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_SATURATION], 50);
-    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SATURATION, value);
+    value  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_BRIGHT], 50);
+    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_BRIGHT, value, &ret);
+    value  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_CONTRAST], 50);
+    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_CONTRAST, value, &ret);
+    value  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_SATURATION], 50);
+    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SATURATION, value, &ret);
 
-    value  = base::GetIntProperty(kColorTemperatureProperty, -1);
+    value  = ::android::base::GetIntProperty(kColorTemperatureProperty, -1);
     if (value != -1) {
         mColorTemperature = value;
     }
-    mReadingMode  = base::GetBoolProperty(kReadingModeProperty, false);
+    mReadingMode  = ::android::base::GetBoolProperty(kReadingModeProperty, false);
     __setColorTemperature(0);
 
-    value  = base::GetIntProperty(kSmartBacklightProperty, -1);
+    value  = ::android::base::GetIntProperty(kSmartBacklightProperty, -1);
     if (value != -1) {
         mSmartBacklightMode = value;
         if (mCurrentSdkVersion < ANDROID_T_API_LEVEL) {
-            mDisplayConfig->setDisplayArgs(0, HIDL_SML_MODE_CMD, 0, value);
+            mDisplayConfig->setDisplayArgs(0, HIDL_SML_MODE_CMD, 0, value, &ret);
         } else {
-            mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SMART_BACKLIGHT, value);
+            mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SMART_BACKLIGHT, value, &ret);
         }
     }
-
 }
+
 DisplayOutputManagerService::DisplayOutputManagerService() {
     LOG(INFO) << "DisplayOutputManagerService is started";
     LOG(INFO) << "DisplayOutputManagerService current version " << MODULE_VERSION;
     mState = 0;
-    if (mDisplayConfig == nullptr) {
-        mDisplayConfig = IDisplayConfig::getService();
-    }
-    if (mDisplayConfig == nullptr) {
+    ndk::SpAIBinder binder(AServiceManager_getService("vendor.display.config.IDisplayConfig2/default"));
+    if (binder.get() == nullptr) {
         LOG(ERROR) << "failed to get hwcomposer service";
         return;
     }
 
-    bool extend = base::GetBoolProperty("ro.vendor.display.useExtend", false);
+    if (mDisplayConfig == nullptr) {
+        mDisplayConfig = IDisplayConfig2::fromBinder(binder);
+    }
+    if (mDisplayConfig == nullptr) {
+        LOG(ERROR) << "failed to get hwcomposer service from binder";
+        return;
+    }
+
+    bool extend = ::android::base::GetBoolProperty("ro.vendor.display.useExtend", false);
     if (extend) {
         mPlatform = HOMLET;
         LOG(INFO) << "platform is homlet";

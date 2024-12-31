@@ -160,7 +160,13 @@ public class SixCameraDVR extends BaseDVR {
         boolean ret = false;
         int mWidth = iCamera.getRecWidth();
         int mHeight = iCamera.getRecHeight();
-        int mFrameRate = FrameRate;
+        int mFrameRate = 0;
+        if(mWidth >= 1920 &&mHeight >= 1080)
+        {
+            mFrameRate = 12;
+        }else{
+            mFrameRate = iCamera.getFrameRate();
+        }
         int mVideoBitRate = VideoBitRate;
         int mAudioSampleRate = iCamera.getAudioSampleRate();
         final String recordFile = getVideoFile(cameraType);
@@ -197,7 +203,6 @@ public class SixCameraDVR extends BaseDVR {
                 int mRecSubWidth = iCamera.getRecSubWidth();
                 int mRecSubHeight = iCamera.getRecSubHeight();
                 int mRecSubFrameRate = SubFrameRate;
-                mFrameRate = mRecSubFrameRate;
                 int mRecSubVideoBitRate = SubVideoBitRate;
                 int mAudioSource = iCamera.getAudioSource();
                 int mAudioChannel = iCamera.getAudioChannel();
