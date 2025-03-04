@@ -10,8 +10,9 @@ public class VideoInInfo {
 
     private final int facing;
     private final int jpegOrientation;
+    private final int audioSampleRate;
 
-    public VideoInInfo(String cameraId, String deviceType, int width, int height, String format, int degree, int facing, int jpegOrientation) {
+    public VideoInInfo(String cameraId, String deviceType, int width, int height, String format, int degree, int facing, int jpegOrientation, int audioSampleRate) {
         this.cameraId = cameraId;
         this.deviceType = deviceType;
         this.width = width;
@@ -20,6 +21,7 @@ public class VideoInInfo {
         this.degree = degree;
         this.facing = facing;
         this.jpegOrientation = jpegOrientation;
+        this.audioSampleRate = audioSampleRate;
     }
 
     public String getCameraId() {
@@ -58,6 +60,10 @@ public class VideoInInfo {
         return format;
     }
 
+    public int getAudioSampleRate() {
+        return audioSampleRate;
+    }
+
     @Override
     public String toString() {
         return "CameraCfg{" +
@@ -66,6 +72,7 @@ public class VideoInInfo {
                 ", degree=" + degree +
                 ", facing=" + facing +
                 ", jpegOrientation=" + jpegOrientation +
+                ", audioSampleRate=" + audioSampleRate +
                 '}';
     }
 }

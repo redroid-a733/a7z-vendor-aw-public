@@ -241,7 +241,8 @@ public class FileUtils {
         List<ImageFile> imageFileList = new ArrayList<>();
         for (File tmp : videoFiles) {
             String name = tmp.getName();
-            if (name.endsWith(".jpg")) {
+            boolean isValidFile = tmp.length() > 0; // TODO 照片低概率出现0kb，原因待进一步排查
+            if (name.endsWith(".jpg") && isValidFile) {
                 ImageFile imageFile = new ImageFile(null, name, tmp.getAbsolutePath());
                 imageFileList.add(imageFile);
             }

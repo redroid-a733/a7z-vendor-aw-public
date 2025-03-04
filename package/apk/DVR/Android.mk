@@ -16,7 +16,8 @@ LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-cardview \
                                reactive \
                                rxjava \
                                greendao \
-                               glide4.6.1
+                               glide4.6.1 \
+                               uil
 
 LOCAL_MODULE_TAGS := optional
 
@@ -65,6 +66,7 @@ LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += rxandroid:libs/rxandroid-2.0.1.jar
 LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += reactive:libs/reactive-streams-1.0.1.jar
 LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += greendao:libs/greendao-3.2.2.jar
 LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += glide4.6.1:libs/glide-full-4.6.1.jar
+LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += uil:libs/universal-image-loader-1.9.5.jar
 
 # LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += appcompat:libs/appcompat-v7-25.3.1-sources.jar
 # LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES += recyclerview:libs/recyclerview-v7-25.3.1-sources.jar

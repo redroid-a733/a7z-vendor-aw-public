@@ -65,6 +65,8 @@ public class ConfigActivity extends Activity {
     Switch mEnableGPSTest;
     Switch mEnableGPUTest;
     Switch mEnableNPUTest;
+    Switch mEnablePCIETest;
+    Switch mEnableRecordTest;
     Button mSave;
     TextView mtfcard_video_path ;
     TextView musbhost_video_path;
@@ -375,6 +377,36 @@ public class ConfigActivity extends Activity {
 
         });
 
+
+        mEnablePCIETest = (Switch) this.findViewById(R.id.enable_pcietest);
+        mEnablePCIETest.setChecked(testconfg.enable_pcie);
+        mEnablePCIETest.setOnCheckedChangeListener(new OnCheckedChangeListener() {
+
+            @Override
+            public void onCheckedChanged(CompoundButton arg0, boolean arg1) {
+                if (arg1) {
+                    testconfg.enable_pcie = true;
+                } else {
+                    testconfg.enable_pcie = false;
+                }
+            }
+
+        });
+
+        mEnableRecordTest = (Switch) this.findViewById(R.id.enable_record);
+        mEnableRecordTest.setChecked(testconfg.enable_record);
+        mEnableRecordTest.setOnCheckedChangeListener(new OnCheckedChangeListener() {
+
+            @Override
+            public void onCheckedChanged(CompoundButton arg0, boolean arg1) {
+                if (arg1) {
+                    testconfg.enable_record = true;
+                } else {
+                    testconfg.enable_record = false;
+                }
+            }
+
+        });
         mSave = (Button) this.findViewById(R.id.save);
         mSave.setOnClickListener(new OnClickListener() {
 

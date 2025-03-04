@@ -16,6 +16,7 @@ import android.util.Log;
 import java.io.File;
 
 import com.allwinnertech.socs.R;
+import com.allwinnertech.socs.SysIntf;
 
 public class NPUTestActivity extends Activity {
 
@@ -192,6 +193,7 @@ public class NPUTestActivity extends Activity {
                     file.mkdirs();
                     Log.e(TAG, "复制文件");
                     Util.copyFolderFromAssets(NPUTestActivity.this, "vpm_run_test", File_Path);
+                    SysIntf.runRootCmd("/system/bin/chmod 777 /data/assets/vpm_run_v2_static");
                 }
             }
         }).start();

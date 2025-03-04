@@ -6,8 +6,8 @@ import android.location.Location;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.provider.Settings;
-import android.util.Log;
 import android.os.Bundle;
 
 import com.softwinner.dvr.common.DVRApplication;
@@ -16,15 +16,15 @@ import com.softwinner.dvr.dvr.BaseDVR;
 public class LocationUtils{
 
 
-private final static int MIN_METRE = 10;
+    private final static int MIN_METRE = 10;
 
-private final static int MIN_MILLI_SECONDS = 60;
+    private final static int MIN_MILLI_SECONDS = 60;
 
-public static final String TAG = "LocationUtils";
+    public static final String TAG = "LocationUtils";
 
-private static LocationListener mListener = null;
+    private static LocationListener mListener = null;
 
-public static void startupdateSpeedString(Context context){
+    public static void startupdateSpeedString(Context context){
 
         if(mListener == null){
            mListener = new LocationListener(){
@@ -36,13 +36,13 @@ public static void startupdateSpeedString(Context context){
                     if(location.hasSpeed()){
                        float speed = location.getSpeed();
                        location.hasSpeed();
-                       Log.d(TAG,"onLocationChanged gps speed:"+speed);
+                       Logger.d(TAG,"onLocationChanged gps speed:"+speed);
                        BaseDVR dvr = DVRApplication.getInstance().getDVR();
                        if(dvr != null){
                           dvr.updateGPSSpeedWaterMark(speed+"KM/H");
                        }
                     }else{
-                        Log.e(TAG,"not support gps speed!");
+                        Logger.e(TAG,"not support gps speed!");
                     }
                 }
                 @Override
@@ -60,7 +60,12 @@ public static void startupdateSpeedString(Context context){
             };
         }
 
-        Log.d(TAG,"startupdateSpeedString");
+        if (!isGpsHardwarePresent(context)) {
+            Logger.e(TAG, "The device does not support GPS hardware or has no GPS hardware ");
+            return;
+        }
+
+        Logger.d(TAG,"startupdateSpeedString");
         LocationManager locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
 
         final boolean gpsEnabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
@@ -75,6 +80,14 @@ public static void startupdateSpeedString(Context context){
         } catch (SecurityException e) {
             e.printStackTrace();
         }
-}
+    }
+
+    /**
+     * Check if the device supports GPS hardware
+     */
+    private static boolean isGpsHardwarePresent(Context context) {
+        PackageManager pm = context.getPackageManager();
+        return pm.hasSystemFeature(PackageManager.FEATURE_LOCATION_GPS);
+    }
 
 }

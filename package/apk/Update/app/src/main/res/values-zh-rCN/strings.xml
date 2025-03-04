@@ -30,6 +30,7 @@
 	<string name="install_power_message">安装前确认电池电量在90%以上</string>
     <string name="install_path_message">读取完成，请选择安装路径</string>
     <string name="ota_update">"OTA 系统升级"</string>
+    <string name="dynamic_update">"动态系统升级"</string>
     <string name="read_hint">"正在读取数据 请稍候...."</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_confirm">确认</string>
@@ -79,4 +80,5 @@
     <string name="local_update_progress_reboot_content">您想现在重启吗?</string>
     <string name="local_update_progress_reboot_confirm">是的</string>
     <string name="local_update_progress_reboot_cancel">不，我稍后重启</string>
+    <string name="no_new_firmware">没有发现新固件</string>
 </resources>

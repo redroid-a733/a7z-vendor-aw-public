@@ -126,8 +126,11 @@ public class Mp3Recorder extends Recorder {
     }
 
     @Override
-    public void stopRecording() {
-        mSampleLength = (int)( (System.currentTimeMillis() - mSampleStart)/1000 );
+    public void stopRecording(boolean isFromUser) {
+        // this method is invoked anywhere，but only need to calc value when user stopped
+        if (isFromUser) {
+            mSampleLength = (int)( (System.currentTimeMillis() - mSampleStart)/1000 );
+        }
         setState(IDLE_STATE);
         if (mAudioRecord == null)
             return;

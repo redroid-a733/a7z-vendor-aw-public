@@ -1,4 +1,5 @@
 package com.softwinner.awvideoin.audio;
+
 import android.content.Context;
 import android.media.AudioDevicePort;
 import android.media.AudioFormat;
@@ -6,6 +7,7 @@ import android.media.AudioManager;
 import android.media.AudioPatch;
 import android.media.AudioPortConfig;
 import android.media.AudioSystem;
+import android.os.SystemProperties;
 import android.util.Log;
 
 import java.util.ArrayList;
@@ -15,34 +17,72 @@ public class AudioHelper {
     private static final String TAG = "AudioHelper";
     private static final String PARAM_AUDIO_DEVICE_IN_ACTIVE = "audio_devices_in_active";
 
+    public static final String PROP_STORE_APPLIED_PATCH_ID = "persist.sys.awvideoin.applied_video_patch_id";
 
-    private final Context context;
     private final AudioManager mAudioManager;
-    private final AudioModePatch mDpAudioPatch = new AudioModePatch();
+    private int mSampleRateHz;
+    private AudioPatch mCurrentAppliedAudioPatch = null;
 
     public AudioHelper(Context context) {
-        this.context = context;
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+        mCurrentAppliedAudioPatch = loadApplied();
+    }
 
+    /**
+     * 加载已经设置的数据
+     */
+    private AudioPatch loadApplied() {
+        final String appliedPatch = SystemProperties.get(PROP_STORE_APPLIED_PATCH_ID);
+        if (appliedPatch == null || appliedPatch.isBlank()) {
+            return null;
+        }
+        try {
+            final int appliedPatchId = Integer.parseInt(appliedPatch);
+
+            ArrayList<AudioPatch> patches = new ArrayList<AudioPatch>();
+            if (AudioManager.listAudioPatches(patches) != AudioManager.SUCCESS) {
+                Log.e(TAG, "AudioManager.listAudioPatches fail");
+                return null;
+            }
+
+            for (AudioPatch patch : patches) {
+                if (patch.id() == appliedPatchId) {
+                    return patch;
+                }
+            }
+
+        } catch (Exception e) {
+            Log.e(TAG, "loadApplied Fail", e);
+        }
+        return null;
     }
 
 
-    public void startAudio() {
+    public void startAudio(int sampleRateHz) {
+        if (mCurrentAppliedAudioPatch != null && mSampleRateHz == sampleRateHz) {
+            Log.d(TAG, "startAudio ignore: ");
+            return;
+        }
+        Log.d(TAG, "startAudio sampleRateHz= "+sampleRateHz);
+
+        mSampleRateHz = sampleRateHz;
         setDpAudioPatch();
     }
+
     public void stopAudio() {
-        if (mDpAudioPatch.audioPatch != null) {
+        if (mCurrentAppliedAudioPatch != null) {
             Log.d(TAG, "stopAudio");
-            mAudioManager.releaseAudioPatch(mDpAudioPatch.audioPatch);
-            mDpAudioPatch.audioPatch = null;
+            AudioManager.releaseAudioPatch(mCurrentAppliedAudioPatch);
+            mCurrentAppliedAudioPatch = null;
         }
     }
+
     private AudioDevicePort findAudioDevicePort(int type) {
         if (type == AudioManager.DEVICE_NONE) {
             return null;
         }
         ArrayList<AudioDevicePort> devicePorts = new ArrayList<>();
-        if (mAudioManager.listAudioDevicePorts(devicePorts) != AudioManager.SUCCESS) {
+        if (AudioManager.listAudioDevicePorts(devicePorts) != AudioManager.SUCCESS) {
             return null;
         }
         for (AudioDevicePort port : devicePorts) {
@@ -56,7 +96,7 @@ public class AudioHelper {
     private void findAudioSinkFromAudioPolicy(List<AudioDevicePort> sinks) {
         sinks.clear();
         ArrayList<AudioDevicePort> devicePorts = new ArrayList<>();
-        if (mAudioManager.listAudioDevicePorts(devicePorts) != AudioManager.SUCCESS) {
+        if (AudioManager.listAudioDevicePorts(devicePorts) != AudioManager.SUCCESS) {
             return;
         }
         int sinkDevice = mAudioManager.getDevicesForStream(AudioManager.STREAM_MUSIC);
@@ -70,61 +110,38 @@ public class AudioHelper {
 
     private void setDpAudioPatch() {
         Log.d(TAG, "setDpAudioPatch");
-        if (mDpAudioPatch.audioPatch != null) {
-            mAudioManager.releaseAudioPatch(mDpAudioPatch.audioPatch);
-            mDpAudioPatch.audioPatch = null;
+        stopAudio();
+
+        int sampleRate = 48000;
+        if (mSampleRateHz > 0) {
+            sampleRate = mSampleRateHz;
         }
+        Log.d(TAG, "setDpAudioPatch sampleRate=" + sampleRate);
 
-        ArrayList<AudioPatch> patches = new ArrayList<AudioPatch>();
-        if (AudioManager.listAudioPatches(patches) != AudioManager.SUCCESS) {
-            Log.i(TAG, "AudioManager.listAudioPatches fail");
-            return;
-        }
 
-        for (int i = 0; i < patches.size(); i++) {
-            AudioPatch patch = patches.get(i);
-            AudioPortConfig[] sources = patch.sources();
-            AudioPortConfig[] sinks = patch.sinks();
-            if ((sources != null) && (sources.length > 0) && (sinks != null) && (sinks.length > 0)) {
-                if (sources[0].samplingRate() == 48000 && sinks[0].samplingRate() == 48000) {
-                    Log.i(TAG, "sourceConfig: " + sources[0] + "  sources.length = " + sources.length);
-                    Log.i(TAG, "sinkConfigs: " + sinks[0] + "  sink.length = " + sinks.length);
-                    mAudioManager.releaseAudioPatch(patch);
-                }
-            }
-        }
-
-        //mAudioManager.setParameter(PARAM_AUDIO_DEVICE_IN_ACTIVE, "HDMIIN");
-        //mDpAudioPatch.audioSource = findAudioDevicePort(AudioManager.DEVICE_IN_BUILTIN_MIC);
-
-        mDpAudioPatch.audioSource = findAudioDevicePort(AudioManager.DEVICE_IN_HDMI);
-        AudioPortConfig sourceConfig = mDpAudioPatch.audioSource.buildConfig(48000, AudioFormat.CHANNEL_IN_STEREO,
-                AudioFormat.ENCODING_PCM_16BIT, null);
-        mDpAudioPatch.audioSink = new ArrayList<>();
-        findAudioSinkFromAudioPolicy(mDpAudioPatch.audioSink);
+	AudioDevicePort audioSource = findAudioDevicePort(AudioManager.DEVICE_IN_HDMI);
+	AudioPortConfig sourceConfig = audioSource.buildConfig(sampleRate, AudioFormat.CHANNEL_IN_STEREO,
+        	AudioFormat.ENCODING_PCM_16BIT, null);
+        List<AudioDevicePort> audioSinks = new ArrayList<>();
+        findAudioSinkFromAudioPolicy(audioSinks);
         List<AudioPortConfig> sinkConfigs = new ArrayList<>();
-        for (AudioDevicePort audioSink : mDpAudioPatch.audioSink) {
+        for (AudioDevicePort audioSink : audioSinks) {
             AudioPortConfig sinkConfig = audioSink.activeConfig();
-            sinkConfig = audioSink.buildConfig(48000, AudioFormat.CHANNEL_OUT_STEREO,
+            sinkConfig = audioSink.buildConfig(sampleRate, AudioFormat.CHANNEL_OUT_STEREO,
                     AudioFormat.ENCODING_PCM_16BIT, null);
             sinkConfigs.add(sinkConfig);
         }
-        AudioPatch[] audioPatchArray = new AudioPatch[]{mDpAudioPatch.audioPatch};
-        mAudioManager.createAudioPatch(
+        AudioPatch[] audioPatchArray = new AudioPatch[1];
+        AudioManager.createAudioPatch(
                 audioPatchArray,
                 new AudioPortConfig[]{sourceConfig},
                 sinkConfigs.toArray(new AudioPortConfig[sinkConfigs.size()]));
-        Log.i(TAG, "sourceConfig: " + sourceConfig + ", sinkConfigs: " + sinkConfigs);
-        mDpAudioPatch.audioPatch = audioPatchArray[0];
+        mCurrentAppliedAudioPatch = audioPatchArray[0];
+        Log.i(TAG, "setDpAudioPatch sourceConfig: " + sourceConfig + ", sinkConfigs: " + sinkConfigs + " currentAppliedAudioPatch=" + mCurrentAppliedAudioPatch);
+        if (mCurrentAppliedAudioPatch != null) {
+            SystemProperties.set(PROP_STORE_APPLIED_PATCH_ID, String.valueOf(mCurrentAppliedAudioPatch.id()));
+        }
     }
 
-    /**
-     * 音频相关类，用于处理外接输入源音频，通过调用底层接口实现
-     */
 
-    private static class AudioModePatch {
-        public AudioDevicePort audioSource;
-        public List<AudioDevicePort> audioSink;
-        public AudioPatch audioPatch = null;
-    }
 }

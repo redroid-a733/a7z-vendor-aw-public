@@ -10,17 +10,22 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
+import com.nostra13.universalimageloader.core.DisplayImageOptions;
+import com.nostra13.universalimageloader.core.ImageLoader;
+import com.nostra13.universalimageloader.core.assist.FailReason;
+import com.nostra13.universalimageloader.core.listener.ImageLoadingListener;
 import com.softwinner.dvr.R;
 import com.softwinner.dvr.dao.VideoFile;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import com.softwinner.dvr.util.Logger;
+import android.graphics.Bitmap;
 
 public class VideoFileAdapter extends RecyclerView.Adapter<VideoFileAdapter.VideoFileViewHolder> {
+    private static final String TAG = "ImageFileAdapter";
     private List<VideoFile> mVideoInfos = new ArrayList<VideoFile>();
     private Context mContext;
     private RequestOptions mRequestOptions;
@@ -60,8 +65,35 @@ public class VideoFileAdapter extends RecyclerView.Adapter<VideoFileAdapter.Vide
         final VideoFile file = mVideoInfos.get(position);
         holder.nameTV.setText(file.getName());
         final File videoFile = new File(file.getPath());
-        Glide.with(mContext).load(Uri.fromFile(videoFile)).apply(mRequestOptions)
-                .into(holder.thumbIV);
+        Logger.d(TAG, "start video load: " + videoFile.getPath());
+        DisplayImageOptions displayImageOptions = new DisplayImageOptions.Builder().cacheOnDisk(false).build();
+        ImageLoader.getInstance().displayImage("file://" + videoFile.getPath(), holder.thumbIV, displayImageOptions, new ImageLoadingListener() {
+            @Override
+            public void onLoadingStarted(String s, View view) {
+
+            }
+
+            @Override
+            public void onLoadingFailed(String s, View view, FailReason failReason) {
+                Logger.d(TAG, "onLoadingFailed: url=" + s);
+                if (failReason != null && failReason.getCause() != null) {
+                    failReason.getCause().printStackTrace();
+                }
+                if (failReason != null && failReason.getType() != null) {
+                    Logger.d(TAG, "onLoadingFailed: err=" + failReason.getType());
+                }
+            }
+
+            @Override
+            public void onLoadingComplete(String s, View view, Bitmap bitmap) {
+
+            }
+
+            @Override
+            public void onLoadingCancelled(String s, View view) {
+
+            }
+        });
         holder.view.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -97,6 +129,5 @@ public class VideoFileAdapter extends RecyclerView.Adapter<VideoFileAdapter.Vide
             thumbIV = (ImageView) itemView.findViewById(R.id.videoThumbIV);
             nameTV = (TextView) itemView.findViewById(R.id.videoNameTV);
         }
-
     }
 }

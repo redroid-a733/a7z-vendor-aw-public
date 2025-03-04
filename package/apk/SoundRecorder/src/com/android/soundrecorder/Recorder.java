@@ -212,7 +212,7 @@ public class Recorder implements OnCompletionListener, OnErrorListener {
         setState(RECORDING_STATE);
     }
 
-    public void stopRecording() {
+    public void stopRecording(boolean isFromUser) {
         if (mRecorder == null)
             return;
 
@@ -224,8 +224,10 @@ public class Recorder implements OnCompletionListener, OnErrorListener {
         }
         mRecorder.release();
         mRecorder = null;
-
-        mSampleLength = (int)( (System.currentTimeMillis() - mSampleStart)/1000 );
+        // this method is invoked anywhere，but only need to calc value when user stopped
+        if (isFromUser) {
+            mSampleLength = (int)( (System.currentTimeMillis() - mSampleStart)/1000 );
+        }
         setState(IDLE_STATE);
     }
 
@@ -266,7 +268,12 @@ public class Recorder implements OnCompletionListener, OnErrorListener {
     }
 
     public void stop() {
-        stopRecording();
+        stopRecording(false);
+        stopPlayback();
+    }
+
+    public void stopByUser() {
+        stopRecording(true);
         stopPlayback();
     }
 

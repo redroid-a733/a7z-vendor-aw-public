@@ -410,7 +410,7 @@ public class SoundRecorder extends Activity
                 mRecorder.startPlayback(mResultUri);
                 break;
             case R.id.stopButton:
-                mRecorder.stop();
+                mRecorder.stopByUser();
                 break;
             case R.id.acceptButton:
                 mRecorder.stop();
@@ -688,13 +688,13 @@ public class SoundRecorder extends Activity
         int state = mRecorder.state();
 
         boolean ongoing = state == Recorder.RECORDING_STATE || state == Recorder.PLAYING_STATE;
-
         long time = ongoing ? mRecorder.progress() : mRecorder.sampleLength();
+
         String timeStr = String.format(mTimerFormat, time/60, time%60);
         mTimerView.setText(timeStr);
 
         if (state == Recorder.PLAYING_STATE) {
-            mStateProgressBar.setProgress((int)(100*time/mRecorder.sampleLength()));
+            mStateProgressBar.setProgress((int) (100 * time * 1.0F / mRecorder.sampleLength()));
         } else if (state == Recorder.RECORDING_STATE) {
             updateTimeRemaining();
         }

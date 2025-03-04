@@ -4,9 +4,8 @@
 
     <string name="app_name">DVR</string>
     <string name="back">Back</string>
-    <string name="record_quality">录像质量</string>
-    <string name="picture_quality">照相质量</string>
-    <string name="record_duration">录像时间</string>
+    <string name="record_quality">Record Quality</string>
+    <string name="picture_quality">Picture Quality</string>
     <string name="format_sdcard">Format SDCard</string>
 
     <string name="default_picture_quality">1080P</string>
@@ -33,9 +32,9 @@
 
     <string name="settings_mute">Record Mute</string>
     <string name="settings_watermark">Water Mark</string>
-    <string name="settings_record_quality">视频分辨率</string>
-    <string name="settings_picture_quality">照片分辨率</string>
-    <string name="settings_record_duration">录像时间</string>
+    <string name="settings_record_quality">Record Resolution</string>
+    <string name="settings_picture_quality">Picture Resolution</string>
+    <string name="settings_record_duration">Recording Duration</string>
 
     <string name="record_init_time">00:00:00</string>
 
@@ -50,20 +49,19 @@
     <string name="pre_allocation">Pre allocation</string>
     <string name="pre_allocation_not_support">Pre allocation only support FAT32 file-system</string>
     <string name="pre_allocation_info">
-        存储预分配：\n
-        介绍：录像时为每个录像文件预分配一个固定长度的存储空间。\n
-        如果存储设备的可用空间小于限制的可用空间，则会进行循环  \n
-        删除文件的操作。\n
-        优点：预分配功能会减少存储设备碎片的产生，长时间录像不会 \n
-        导致存储设备的性能下降。\n
-        注意事项：\n
-        1.暂时只支持FAT32格式的存储卡；\n
-        2.选择DVR类型后需要格式化存储设备；\n
-        3.由于每种摄像头的分辨率、比特率、录像时长不一样，所以\n
-        预分配的文件大小不一样。因为这个原因在切换分辨率和时长\n
-        后需要格式化存储设备。
+        Storage pre allocation: \ n
+        Introduction: Pre allocate a fixed length storage space for each video file during recording. \n
+        If the available space of the storage device is less than the limited available space, a loop will occur
+        The operation of deleting files. \n
+        Advantages: Pre allocation function can reduce the generation of storage device fragmentation, and long-term recording will not be affected
+        Causing a decrease in the performance of storage devices. \n
+        Attention: \n
+        1. Currently only supports FAT32 format storage cards; \n
+        2. After selecting the DVR type, the storage device needs to be formatted; \n
+        3. Due to the different resolutions, bit rates, and recording durations of each camera
+        The pre allocated file sizes are different. For this reason,
     </string>
-    <string name="settings_file_storage_path">文件存储路径</string>
+    <string name="settings_file_storage_path">File Storage Path</string>
     <string name="dvr_type_choice">DVR Type</string>
     <string name="title_activity_test">TestActivity</string>
     <string name="title_activity_choice_camera">ChoiceCameraActivity</string>

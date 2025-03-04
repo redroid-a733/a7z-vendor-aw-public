@@ -34,6 +34,7 @@
     <string name="path_external">"External storage"</string>
     <string name="path_data">"/data/gsi"</string>
     <string name="ota_update">"OTA System Update"</string>
+    <string name="dynamic_update">"Dynamic System Update"</string>
     <string name="read_hint">"Reading data, please wait...."</string>
 	<string name="install_later_txt">Later</string>
 	 <string name="install_txt">Install</string>
@@ -79,5 +80,6 @@
     <string name="local_update_progress_reboot_content">Do you want to reboot now?</string>
     <string name="local_update_progress_reboot_confirm">Yes</string>
     <string name="local_update_progress_reboot_cancel">No, I will reboot later</string>
+    <string name="no_new_firmware">No new firmware found</string>
 
 </resources>

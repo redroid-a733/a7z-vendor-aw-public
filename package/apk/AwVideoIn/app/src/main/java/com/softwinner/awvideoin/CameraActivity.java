@@ -9,6 +9,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
+import android.os.SystemProperties;
 import android.util.Log;
 import android.util.Size;
 import android.view.TextureView;
@@ -58,6 +59,8 @@ public class CameraActivity extends Activity {
 
     private Size preferSize = null;
     private String cameraId = "";
+
+    private boolean isResumed;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -115,6 +118,7 @@ public class CameraActivity extends Activity {
             }
         });
     }
+
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
@@ -160,7 +164,7 @@ public class CameraActivity extends Activity {
                     public void onClick(DialogInterface dialogInterface, int index) {
                         if (index >= 0 && index < infoList.size()) {
                             final VideoInInfo videoInInfo = infoList.get(index);
-                            chooseCamera(videoInInfo.getCameraId(),new Size(videoInInfo.getWidth(),videoInInfo.getHeight()));
+                            chooseCamera(videoInInfo.getCameraId(), new Size(videoInInfo.getWidth(), videoInInfo.getHeight()));
                         }
                         dialogInterface.dismiss();
                     }
@@ -177,18 +181,61 @@ public class CameraActivity extends Activity {
         preferSize = size;
         stopCamera();
         checkStartCamera();
+        checkStartAudio();
+
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        Log.d(TAG, "onResume: ");
+        isResumed = true;
         checkStartCamera();
-        audioHelper.startAudio();
+        checkStartAudio();
+
+    }
+
+    private void checkStartAudio() {
+        if (!CameraUtils.hasCamera(this, cameraId)) {
+            Log.d(TAG, "checkStartAudio: camera not found " + cameraId);
+            return;
+        }
+        if (!isResumed) {
+            Log.d(TAG, "checkStartAudio: activity not resumed");
+            return;
+        }
+        audioHelper.startAudio(findAudioSampleRate(cameraId));
+    }
+
+    private int findAudioSampleRate(String cameraId) {
+        try {
+            String debugSampleRate = SystemProperties.get("sys.awvideoin.debug_audio_sample_rate");
+            if (!debugSampleRate.isBlank()) {
+                final int sampleRate = Integer.parseInt(debugSampleRate);
+                if (sampleRate > 0) {
+                    Log.d(TAG, "findAudioSampleRate: Use debug sample rate " + sampleRate);
+                    return sampleRate;
+                }
+            }
+        } catch (Exception e) { // May parse fail
+            Log.e(TAG, "findAudioSampleRate: Parse debug sample rate fail");
+        }
+
+        final List<VideoInInfo> infoList = VideoInManager.getInstance().getInfoList(this);
+        for (VideoInInfo videoInInfo : infoList) {
+            if (Objects.equals(videoInInfo.getCameraId(), cameraId)) {
+                return videoInInfo.getAudioSampleRate();
+            }
+        }
+        Log.e(TAG, "findAudioSampleRate: not info match camera "+cameraId);
+        return -1;
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        Log.d(TAG, "onPause: ");
+        isResumed = false;
         stopCamera();
         audioHelper.stopAudio();
     }
@@ -232,6 +279,10 @@ public class CameraActivity extends Activity {
             Log.d(TAG, "checkStartCamera: camera not found " + cameraId);
             return;
         }
+        if (!isResumed) {
+            Log.d(TAG, "checkStartCamera: activity not resumed");
+            return;
+        }
         Log.i(TAG, "checkStartCamera: open " + cameraId + " " + preferSize);
 
         camera2Helper = new Camera2Helper(this, textureView, cameraId, preferSize, new Camera2Helper.CameraListener() {
@@ -269,6 +320,7 @@ public class CameraActivity extends Activity {
         this.cameraId = deviceId;
         Log.d(TAG, "restartCameraWithSize " + preferSize);
         checkStartCamera();
+        checkStartAudio();
 
     }
 

@@ -119,8 +119,10 @@ int DisplayOutputManagerService::_getMode(int32_t display){
     int activeMode = 0;
     if (mDisplayConfig != nullptr) {
         mDisplayConfig->getActiveMode(display, &activeMode);
+        LOGD("_getMode mode=%d", activeMode);
+        return activeMode;
     }
-    LOGD("_getMode mode=%d", activeMode);
+    LOGD("_getMode err !");
     return -1;
 
 }

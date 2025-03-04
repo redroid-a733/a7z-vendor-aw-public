@@ -45,7 +45,7 @@ public class VideoInInfoFileParser {
                     0, 0, "",
                     parseIntOrDefault(cameraElement.getAttribute("degree"), 0),
                     parseIntOrDefault(cameraElement.getAttribute("facing"), 0),
-                    parseIntOrDefault(cameraElement.getAttribute("jpegOrientation"), 0));
+                    parseIntOrDefault(cameraElement.getAttribute("jpegOrientation"), 0),-1);
             list.add(cameraCfg);
         }
 

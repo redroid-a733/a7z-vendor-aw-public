@@ -12,8 +12,8 @@
 #define DEV_PATH "/dev/vipcore"
 #define SUNXI_DUMP "/sys/class/sunxi_dump/dump"
 #define MODULE_PATH "/system/vendor/modules/vipcore.ko"
-#define RUN_NETWORK "export LD_LIBRARY_PATH=/data/assets && /data/assets/vpm_run  -s /data/assets/sample.txt"
-#define APP_PATH "vpm_run"
+#define RUN_NETWORK "/data/assets/vpm_run_v2_static  -s /data/assets/sample.txt"
+#define APP_PATH "vpm_run_v2_static"
 #define TEST_PATH "sample.txt"
 #define TAG "JniNpuTest.c"
 #define LOGD(...)  __android_log_print(ANDROID_LOG_DEBUG, TAG, __VA_ARGS__)
@@ -87,6 +87,9 @@ JNIEXPORT jint JNICALL Java_com_allwinnertech_socs_npu_JniNpuTest_runNetwork
 
    // char *arglist[]={"network_binary.nb","input_0.dat"};
    // fd = execl(APP_PATH, arglist[0], arglist[1]);
+
+   sleep(1);
+
    status = system(RUN_NETWORK);
    //判断system函数执行是否正常结束，运行例程
 

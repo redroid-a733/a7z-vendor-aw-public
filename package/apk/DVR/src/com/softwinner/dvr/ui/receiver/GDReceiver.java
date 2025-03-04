@@ -23,7 +23,13 @@ public class GDReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         Log.i(TAG,"[onReceive]"+action);
         if (AUTONAVI_STANDARD_BROADCAST_SEND.equals(action)){
-            int autonavikey=intent.getIntExtra("KEY_TYPE", 0);
+            int autonavikey = 0;
+            try {
+                autonavikey = intent.getIntExtra("KEY_TYPE", 0);
+                Log.i(TAG, "autonavikey: " + autonavikey);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             if (autonavikey == 12116){
                 sendGDAr720P(context);
             }

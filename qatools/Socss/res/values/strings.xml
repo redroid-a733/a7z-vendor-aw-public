@@ -18,6 +18,8 @@
     <string name="tfcard_video">TF卡视频选择</string>
     <string name="usbhost_video">U盘视频选择</string>
     <string name="ethtest">以太网测试</string>
+    <string name="pcietest">PCIE测试</string>
+    <string name="pcietest_start">开始PCIE测试</string>
     <string name="cpuidtest">CPUID测试</string>
     <string name="cameratest">摄像头测试</string>
     <string name="bluetoothtest">蓝牙测试</string>
@@ -75,5 +77,6 @@
     <string name="camera_front">前置摄像头</string>
     <string name="camera_back">后置摄像头</string>
     <string name="nputest">NPU测试</string>
+    <string name="record_test">录音测试</string>
 
 </resources>

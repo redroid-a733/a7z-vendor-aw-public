@@ -6,7 +6,6 @@
     <string name="back">返回</string>
     <string name="record_quality">录像质量</string>
     <string name="picture_quality">照相质量</string>
-    <string name="record_duration">录像时间</string>
     <string name="format_sdcard">格式化SD卡</string>
 
     <string name="default_picture_quality">1080P</string>

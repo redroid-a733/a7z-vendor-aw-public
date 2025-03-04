@@ -22,6 +22,7 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.softwinner.update.PropertiesHelper;
 import com.softwinner.update.R;
@@ -114,6 +115,9 @@ public class FileSearch extends Activity implements OnItemClickListener {
         //mFiles = file.listFiles(new FileNameSelector("zip"));
         mListView.setAdapter(mAdapter);
         mAdapter.setCurrentList(mFiles);
+        if (mFiles.length == 0) {
+            Toast.makeText(this, getString(R.string.no_new_firmware), Toast.LENGTH_SHORT).show();
+        }
     }
     public static <T> T[] concatAll(T[] first, T[]... rest) {
         int totalLength = first.length;

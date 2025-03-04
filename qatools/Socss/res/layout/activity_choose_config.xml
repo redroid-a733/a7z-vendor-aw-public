@@ -73,101 +73,198 @@
                 android:id="@+id/usbhost_video_path"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
+
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/ethtest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/ethtest" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" 
+            android:orientation="horizontal" >
 
-        <Switch
-            android:id="@+id/enable_ethtest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
 
-        <TextView
-            android:id="@+id/cameratest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/cameratest" />
+                <TextView
+                    android:id="@+id/pcietest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pcietest" />
 
-        <Switch
-            android:id="@+id/enable_cameratest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+                <Switch
+                    android:id="@+id/enable_pcietest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
 
-        <TextView
-            android:id="@+id/bluetoothtest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/bluetoothtest" />
+            </LinearLayout>
 
-        <Switch
-            android:id="@+id/enable_bluetoothtest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
 
-        <TextView
-            android:id="@+id/wifitest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/wifitest" />
+                <TextView
+                    android:id="@+id/ethtest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ethtest" />
 
-        <Switch
-            android:id="@+id/enable_wifitest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+                <Switch
+                    android:id="@+id/enable_ethtest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
 
-        <TextView
-            android:id="@+id/gpstest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/gpstest" />
+            </LinearLayout>
 
-        <Switch
-            android:id="@+id/enable_gpstest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
 
-        <TextView
-            android:id="@+id/gputest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/gputest" />
+                <TextView
+                    android:id="@+id/cameratest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cameratest" />
 
-        <Switch
-            android:id="@+id/enable_gputest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+                <Switch
+                    android:id="@+id/enable_cameratest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
 
-        <TextView
-            android:id="@+id/automaptest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/automaptest" />
+            </LinearLayout>
+        </LinearLayout>
 
-        <Switch
-            android:id="@+id/enable_automaptest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" 
+            android:orientation="horizontal" >
 
-        <Button
-            android:id="@+id/automapdata"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/mapdatacopy" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
 
-        <TextView
-            android:id="@+id/cpuid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/cpuidtest" />
+                <TextView
+                    android:id="@+id/bluetoothtest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bluetoothtest" />
 
-        <Switch
-            android:id="@+id/enable_cpuid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+                <Switch
+                    android:id="@+id/enable_bluetoothtest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
+
+                <TextView
+                    android:id="@+id/wifitest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/wifitest" />
+
+                <Switch
+                    android:id="@+id/enable_wifitest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
+
+                <TextView
+                    android:id="@+id/gpstest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gpstest" />
+
+                <Switch
+                    android:id="@+id/enable_gpstest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" 
+            android:orientation="horizontal" >
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
+
+                <TextView
+                    android:id="@+id/gputest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gputest" />
+
+                <Switch
+                    android:id="@+id/enable_gputest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
+
+                <TextView
+                    android:id="@+id/automaptest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/automaptest" />
+
+                <Switch
+                    android:id="@+id/enable_automaptest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/automapdata"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mapdatacopy" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical" >
+
+                <TextView
+                    android:id="@+id/cpuid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cpuidtest" />
+
+                <Switch
+                    android:id="@+id/enable_cpuid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+         </LinearLayout>
 
        <TextView
             android:id="@+id/nputest"
@@ -177,6 +274,17 @@
 
         <Switch
             android:id="@+id/enable_nputest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tv_record"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/record_test" />
+
+        <Switch
+            android:id="@+id/enable_record"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
 

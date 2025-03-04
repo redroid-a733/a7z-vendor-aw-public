@@ -26,6 +26,7 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.os.image.DynamicSystemClient;
 import android.net.Uri;
 import com.softwinner.update.PropertiesHelper;
@@ -155,6 +156,9 @@ public class ImageSearch extends Activity implements OnItemClickListener, Dynami
         //mFiles = file.listFiles(new FileNameSelector("zip"));
         mListView.setAdapter(mAdapter);
         mAdapter.setCurrentList(mFiles);
+        if (mFiles.length == 0) {
+            Toast.makeText(this, getString(R.string.no_new_firmware), Toast.LENGTH_SHORT).show();
+        }
     }
 
     public int readGzip(File infile) throws IOException {

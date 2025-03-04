@@ -347,10 +347,18 @@ public class NormalSettingsFragment extends Fragment implements View.OnClickList
 
     private void setTimeLapseIntermission() {
         String close = getContext().getResources().getString(R.string.time_lapse_close);
+        int timeLapseIntermission = DVRPreference.getInstance(getContext()).getTimeLapseIntermission();
         final String[] items = new String[] { close, "1s", "5s", "10s"};
+        int index = 0;
+        for (int i = 0; i < items.length; i++) {
+            if (items[i].startsWith(String.valueOf(timeLapseIntermission))) {
+                index = i;
+                break;
+            }
+        }
         new AlertDialog.Builder(getActivity(),android.R.style.Theme_Material_Dialog_Alert)
                     .setTitle(getString(R.string.time_lapse_intermission))
-                    .setSingleChoiceItems(items, 0, new DialogInterface.OnClickListener() {
+                    .setSingleChoiceItems(items, index, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(final DialogInterface dialog,final int which) {
                 if (DVRPreference.getInstance(getContext()).isPreAllocation() &&

@@ -9,6 +9,7 @@
 
     <string-array name="boot_logo_animation_choices">
         <item>@string/button_text_setbootlogo</item>
+        <item>@string/button_text_setbootanimation</item>
     </string-array>
 
 </resources>

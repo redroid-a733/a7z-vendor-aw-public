@@ -35,7 +35,10 @@ import com.softwinner.dvr.ui.fragment.SixPreviewFragment;
 import com.softwinner.dvr.util.Logger;
 import com.softwinner.dvr.util.StorageUtils;
 import com.softwinner.dvr.util.LocationUtils;
+import java.io.IOException;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Created by aw on 20-10-24.
@@ -49,6 +52,8 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
     private static final int MSG_INIT_FAILED = 111;
     private static final int MSG_NO_STORAGE = 112;
     private static final int MSG_NO_PERMISSION = 113;
+    private static final String SETTINGS_ACTIVITY = "SettingsActivity";
+    private static final String FILE_ACTIVITY = "FileActivity";
     private static int cameraIndexMax = 5;
     private static int cameraIndex = 1;
 
@@ -68,6 +73,8 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
     private boolean isExit = false;
     private Fragment mFragment;
     private String mFragmentTag;
+
+    private String mStartActivityAfterRecord = "";
 
     private Handler mHandler = new Handler() {
         @Override
@@ -105,6 +112,19 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
                     break;
                 default:
                     break;
+            }
+        }
+    };
+
+    private final ExecutorService mExecutor = Executors.newFixedThreadPool(2);
+    private final Runnable mSyncRunnable = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                Runtime.getRuntime().exec("sync");
+            } catch (IOException e) {
+                Logger.e(TAG, "Sync Process Error");
+                e.printStackTrace();
             }
         }
     };
@@ -223,14 +243,6 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
         RecordManager.getInstance(getApplicationContext()).stopRecord();
     }
 
-    private void startSettingsActivity() {
-        startActivity(new Intent(this, SettingsActivity.class));
-    }
-
-    private void startFileActivity() {
-        startActivity(new Intent(this, FileActivity.class));
-    }
-
     @Override
     protected void onResume() {
         Logger.d(TAG, "--------onResume------");
@@ -345,11 +357,19 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
         if (isPaused) {
             return;
         }
+        if (!DVRPreference.getInstance(getApplicationContext()).getRecordPath().contains("mnt/user")) {
+            // 有外设，立马同步到磁盘
+            mExecutor.submit(mSyncRunnable);
+        }
         DVRApplication.getInstance().getDVR().setLock(false);
         mRecordLockBtn.setImageResource(R.drawable.ic_lock_open_grey_400_48dp);
         mRecordBtn.setImageResource(R.drawable.ic_fiber_manual_record_grey_400_48dp);
         mRecordDurationView.setVisibility(View.GONE);
         mRecordBtn.setEnabled(true);
+        if (!mStartActivityAfterRecord.isEmpty()) {
+            turnToActivity(mStartActivityAfterRecord);
+            mStartActivityAfterRecord = "";
+        }
         //Toast.makeText(this, "停止录像", Toast.LENGTH_SHORT).show();
     }
 
@@ -475,6 +495,7 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
 
     @Override
     protected void onStop() {
+        Logger.d(TAG,"-----onStop---------");
         super.onStop();
         if (!DVRPreference.getInstance(getApplicationContext()).isBackstageRecord()) {
             RecordManager.getInstance(getApplicationContext()).stopRecord();
@@ -563,42 +584,42 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
     private void clickSettingBtn() {
         if (RecordManager.getInstance(getApplicationContext()).isRecording()) {
             new AlertDialog.Builder(RecordActivity.this, android.R.style
-                    .Theme_Material_Dialog_Alert).setTitle("进入设置会停止录像").setPositiveButton("确定",
+                    .Theme_Material_Dialog_Alert).setTitle(R.string.stoprecord_to_setting).setPositiveButton(R.string.sure,
                     new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     stopRecord();
-                    startSettingsActivity();
+                    mStartActivityAfterRecord = SETTINGS_ACTIVITY;
                 }
-            }).setNegativeButton("取消", new DialogInterface.OnClickListener() {
+            }).setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
 
                 }
             }).show();
         } else {
-            startSettingsActivity();
+            turnToActivity(SETTINGS_ACTIVITY);
         }
     }
 
     private void clickVideoFileBtn() {
         if (RecordManager.getInstance(getApplicationContext()).isRecording()) {
             new AlertDialog.Builder(RecordActivity.this, android.R.style
-                    .Theme_Material_Dialog_Alert).setTitle("进入文件预览会停止录像").setPositiveButton("确定",
+                    .Theme_Material_Dialog_Alert).setTitle(R.string.stoprecord_to_files).setPositiveButton(R.string.sure,
                     new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     stopRecord();
-                    startFileActivity();
+                    mStartActivityAfterRecord = FILE_ACTIVITY;
                 }
-            }).setNegativeButton("取消", new DialogInterface.OnClickListener() {
+            }).setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
 
                 }
             }).show();
         } else {
-            startFileActivity();
+            turnToActivity(FILE_ACTIVITY);
         }
     }
 
@@ -633,6 +654,24 @@ public class RecordActivity extends BaseActivity implements RecordListener, Came
             // 解锁
             Toast.makeText(getApplicationContext(), "解锁", Toast.LENGTH_SHORT).show();
             mRecordLockBtn.setImageResource(R.drawable.ic_lock_open_grey_400_48dp);
+        }
+    }
+
+    private void turnToActivity(String activityStr) {
+        if (activityStr == null || activityStr.isEmpty()) {
+            return;
+        }
+        Intent intent = null;
+        switch (activityStr) {
+            case SETTINGS_ACTIVITY :
+                intent = new Intent(this, SettingsActivity.class);
+                break;
+            case FILE_ACTIVITY :
+                intent = new Intent(this, FileActivity.class);
+                break;
+        }
+        if (intent != null) {
+            startActivity(intent);
         }
     }
 }

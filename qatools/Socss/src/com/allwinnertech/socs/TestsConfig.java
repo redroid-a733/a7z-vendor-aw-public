@@ -29,8 +29,10 @@ public class TestsConfig {
     public boolean enable_wifi;
     public boolean enable_gps;
     public boolean enable_gpu;
+    public boolean enable_pcie;
     public boolean enable_automap;
     public boolean enable_npu;
+    public boolean enable_record;
 
     public static ArrayList<Intent> TESTCASES = new ArrayList<>();
 
@@ -50,6 +52,8 @@ public class TestsConfig {
         enable_gpu = true;
         enable_automap = true;
         enable_npu = false;
+        enable_record = true;
+        enable_pcie = false;
     }
 
     public void DumpAllValue(){
@@ -62,6 +66,9 @@ public class TestsConfig {
         Log.d(TAG,"enable_gpu = " + enable_gpu);
         Log.d(TAG,"enable_automap = " + enable_automap);
         Log.d(TAG,"enable_npu = " + enable_npu);
+        Log.d(TAG,"enable_record = " + enable_record);
+        Log.d(TAG,"enable_pcie = " + enable_pcie);
+
     }
     private void addTest(String pkg, String cls, int countDown) {
         Intent intent = new Intent();
@@ -94,9 +101,14 @@ public class TestsConfig {
             addTest("com.allwinnertech.socs", "com.allwinnertech.socs.GPSTest", -1);
         if (enable_gpu)
             addTest("com.allwinnertech.socs", "com.allwinnertech.socs.gpu.KubeActivity", -1);
+        if (enable_pcie)
+            addTest("com.allwinnertech.socs", "com.allwinnertech.socs.PCIETest", -1);
         if (enable_npu)
             addTest("com.allwinnertech.socs", "com.allwinnertech.socs.npu.NPUTestActivity", -1);
         // add more befor here
+        if (enable_record) {
+            addTest("com.allwinnertech.socs", "com.allwinnertech.socs.RecordAndPlayActivity", -1);
+        }
         addTest("com.allwinnertech.socs", "com.allwinnertech.socs.MainTestActivity", -1);  // should be at last
     }
 
@@ -184,6 +196,14 @@ public class TestsConfig {
         enable_npu = enable;
     }
 
+    public boolean isEnable_record() {
+        return enable_record;
+    }
+
+    public void setEnable_record(boolean enable_record) {
+        this.enable_record = enable_record;
+    }
+
     public boolean getEnableNPUTest() {
         return enable_npu;
     }
@@ -206,6 +226,9 @@ public class TestsConfig {
             configObject.put("enable_gpu", this.enable_gpu);
             configObject.put("enable_automap", this.enable_automap);
             configObject.put("enable_npu", this.enable_npu);
+            configObject.put("enable_pcie", this.enable_pcie);
+            configObject.put("enable_record", this.enable_record);
+
             Log.d(TAG,configObject.toString());
             FileWriter fw = new FileWriter(configFile);
             fw.write(configObject.toString());
@@ -241,6 +264,8 @@ public class TestsConfig {
             this.enable_gpu = configObject.getBoolean("enable_gpu");
             this.enable_automap = configObject.getBoolean("enable_automap");
             this.enable_npu = configObject.getBoolean("enable_npu");
+            this.enable_pcie = configObject.getBoolean("enable_pcie");
+            this.enable_record = configObject.getBoolean("enable_record");
         } catch (JSONException | IOException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();

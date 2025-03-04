@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context="${relativePackage}.${activityClass}" >
+
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="600dp"
+        android:layout_height="200dp"
+        android:text="@string/pcietest_start"
+        android:textSize="100sp" 
+        android:textColor="#FF0000"/>
+
+</LinearLayout>

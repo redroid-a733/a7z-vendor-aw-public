@@ -240,6 +240,7 @@ public class Camera2Helper {
         if (released) {
             return;
         }
+        Log.d(TAG, "openCamera: start mCameraId="+mCameraId);
         mCameraManager.openCamera(mCameraId, new CameraDevice.StateCallback() {
             @Override
             public void onOpened(@NonNull CameraDevice cameraDevice) {
@@ -262,7 +263,7 @@ public class Camera2Helper {
 
             @Override
             public void onError(@NonNull CameraDevice cameraDevice, int i) {
-                Log.d(TAG, "onError");
+                Log.e(TAG, "openCamera onError "+cameraDevice+" -> "+i);
                 toast("打开相机失败！" + i);
             }
         }, mCameraHandler);
@@ -272,12 +273,15 @@ public class Camera2Helper {
      * 是否旋转镜头
      */
     private void configureTextureViewTransform() {
-        if (null == mTextureView || mPreviewSize == null||mTextureView.getParent()==null) {
+        if (null == mTextureView || mPreviewSize == null || mTextureView.getParent() == null) {
             return;
         }
-        int mDisplayRotation = mActivity.getWindowManager().getDefaultDisplay().getRotation();
+        int rotation = mActivity.getWindowManager().getDefaultDisplay().getRotation();
 
-        boolean exchange = exchangeWidthAndHeight(mDisplayRotation, mCameraSensorOrientation);
+        boolean exchange = exchangeWidthAndHeight(rotation, mCameraSensorOrientation);
+        Log.d(TAG, "configureTextureViewTransform: exchange="+exchange);
+
+        exchange = false;
 
         //绘制的时候，计算的是旋转后的尺寸
         Size previewSize;
@@ -290,7 +294,6 @@ public class Camera2Helper {
 
         int viewWidth = parent.getWidth();
         int viewHeight = parent.getHeight();
-        int rotation = mActivity.getWindowManager().getDefaultDisplay().getRotation();
         Log.d(TAG, String.format("configureTextureViewTransform: viewSize(%dx%d) previewSize=%s rotation=%d", viewWidth, viewHeight, previewSize, rotation));
         float scale = Math.min(
                 (float) viewHeight / previewSize.getHeight(),
@@ -323,6 +326,7 @@ public class Camera2Helper {
         final CaptureRequest.Builder captureRequestBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
         Surface surface = new Surface(mTextureView.getSurfaceTexture());
         captureRequestBuilder.addTarget(surface);
+        Log.d(TAG, "createCaptureSession: start");
         cameraDevice.createCaptureSession(Collections.singletonList(surface), new CameraCaptureSession.StateCallback() {
             @Override
             public void onConfigured(@NonNull CameraCaptureSession cameraCaptureSession) {
@@ -345,6 +349,7 @@ public class Camera2Helper {
                 if (released) {
                     return;
                 }
+                Log.e(TAG, "createCaptureSession onConfigureFailed: ");
                 toast("开启预览会话失败！");
             }
 

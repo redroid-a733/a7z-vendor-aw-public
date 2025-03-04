@@ -9,28 +9,23 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
-import com.bumptech.glide.request.RequestOptions;
 import com.softwinner.dvr.R;
 import com.softwinner.dvr.bean.ImageInfo;
 import com.softwinner.dvr.dao.ImageFile;
 import com.softwinner.dvr.ui.activity.ImageActivity;
-
+import com.softwinner.dvr.util.Logger;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import com.nostra13.universalimageloader.core.ImageLoader;
 
 public class ImageFileAdapter extends RecyclerView.Adapter<ImageFileAdapter.ImageFileViewHolder> {
+    private static final String TAG = "ImageFileAdapter";
     private List<ImageFile> mImageFiles = new ArrayList<ImageFile>();
     private Context mContext;
-    private RequestOptions mRequestOptions;
 
     public ImageFileAdapter(Context context) {
         mContext = context;
-        mRequestOptions = new RequestOptions();
-        mRequestOptions.placeholder(R.mipmap.ic_launcher);
     }
 
     public void updateData(List<ImageFile> imageFiles) {
@@ -49,7 +44,8 @@ public class ImageFileAdapter extends RecyclerView.Adapter<ImageFileAdapter.Imag
     @Override
     public void onBindViewHolder(ImageFileViewHolder holder, int position) {
         final ImageFile imageFile = mImageFiles.get(position);
-        Glide.with(mContext).load(imageFile.getPath()).apply(mRequestOptions).into(holder.thumbIV);
+        Logger.d(TAG, "start image load: " + imageFile.getPath());
+        ImageLoader.getInstance().displayImage("file://" + imageFile.getPath(), holder.thumbIV);
         holder.nameTV.setText(imageFile.getName());
         holder.view.setOnClickListener(new View.OnClickListener() {
             @Override
