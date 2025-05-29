@@ -10,7 +10,7 @@ cc_binary {
         "libutils",
         "libbinder_ndk",
         "libhidlbase",
-        "vendor.display.output-V2-ndk",
+        "vendor.display.output-V3-ndk",
         "vendor.display.config-V1-ndk",
     ],
     srcs: [

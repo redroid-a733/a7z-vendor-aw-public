@@ -14,8 +14,8 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="ime_name">谷歌拼音输入法</string>
-    <string name="ime_settings_activity_name">谷歌拼音输入法设置</string>
+    <string name="ime_name">Google Pinyin</string>
+    <string name="ime_settings_activity_name">Google Pinyin Settings</string>
     <!-- version = apk(java) + ime engine + sys dict + [hotlist (TBD)] -->
     <string name="version">1.0.0</string>
 
@@ -46,17 +46,17 @@
     <string name="setting_switch_key">setting_switch_key</string>
     <string name="setting_advanced_key">setting_advanced_key</string>
 
-	<string name="setting">谷歌拼音输入法设置</string>
-    <string name="setting_sound_key_title">按键声音</string>
-    <string name="setting_vibrate_title">按键震动</string>
-    <string name="setting_prediction_title">联想输入</string>
-    <string name="setting_switch_title">中英文切换</string>
+	<string name="setting">Google Pinyin Settings</string>
+    <string name="setting_sound_key_title">Key Sound</string>
+    <string name="setting_vibrate_title">Key Vibration</string>
+    <string name="setting_prediction_title">Legend Input</string>
+    <string name="setting_switch_title">Switch between Chinese and English</string>
     <string name="setting_switch_shift_space_title">Shift-space</string>
 
-    <string name="setting_enabled">开启</string>
-    <string name="setting_disabled">关闭</string>
+    <string name="setting_enabled">Open</string>
+    <string name="setting_disabled">Close</string>
 
-    <string name="setting_others">其它设置</string>
-    <string name="setting_others_summary">词典同步等</string>
+    <string name="setting_others">Other Settings</string>
+    <string name="setting_others_summary">Dictionary Synchronization, etc</string>
 
 </resources>

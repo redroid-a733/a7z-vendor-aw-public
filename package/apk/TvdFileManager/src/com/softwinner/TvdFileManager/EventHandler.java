@@ -2568,8 +2568,7 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                 if (LocalNetwork.getIpType(name) != LocalNetwork.IP_TYPE_UNKNOWN
                         && (netlist == null || !netlist.contains(name))) {
                     displayToast(name + " "
-                            + mContext.getResources().getString(R.string.add_new_dev)
-                            + mContext.getResources().getString(R.string.success));
+                            + mContext.getResources().getString(R.string.add_new_dev_success));
                     // Add dev is NFS
                     if (netShareGroup.getCheckedRadioButtonId() == R.id.netShareNFS) {
                         if (V_BUG) {
@@ -2588,8 +2587,7 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                     mTable.notifyDataSetChanged();
                     mDevices.saveNetDevice(name);
                 } else {
-                    displayToast(mContext.getResources().getString(R.string.add_new_dev)
-                            + mContext.getResources().getString(R.string.fail));
+                    displayToast(mContext.getResources().getString(R.string.add_new_dev_fail));
                 }
                 dialog.dismiss();
             }
@@ -2724,8 +2722,7 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                 }
                 String name = mkdirInput.getText().toString();
                 if (operate.mkdirTarget(path1, name)) {
-                    displayToast(name + " " + mContext.getResources().getString(R.string.create)
-                            + mContext.getResources().getString(R.string.success));
+                    displayToast(name + " " + mContext.getResources().getString(R.string.create_success));
                     String newPath = path1 + "/" + name;
                     Log.d(TAG, newPath);
                     try {
@@ -2738,8 +2735,7 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                     // sorting();
                     mTable.notifyDataSetChanged();
                 } else {
-                    displayToast(mContext.getResources().getString(R.string.create)
-                            + mContext.getResources().getString(R.string.fail));
+                    displayToast(mContext.getResources().getString(R.string.create_fail));
                 }
                 dialog.dismiss();
             }

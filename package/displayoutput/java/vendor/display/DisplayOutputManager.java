@@ -21,6 +21,8 @@ import android.util.Log;
 import vendor.display.config.V1_0.EnhanceItem;
 import vendor.display.config.V1_0.DisplayPortType;
 
+import java.util.List;
+
 public abstract class DisplayOutputManager {
     private static final String TAG = "DisplayOutputManager";
 
@@ -153,6 +155,29 @@ public abstract class DisplayOutputManager {
     public static final int DISPLAY_ROTATION_90 = 1;
     public static final int DISPLAY_ROTATION_180 = 2;
     public static final int DISPLAY_ROTATION_270 = 3;
+
+    public static final int DRM_MODE_CONNECTOR_Unknown = 0;
+    public static final int DRM_MODE_CONNECTOR_VGA = 1;
+    public static final int DRM_MODE_CONNECTOR_DVII = 2;
+    public static final int DRM_MODE_CONNECTOR_DVID = 3;
+    public static final int DRM_MODE_CONNECTOR_DVIA = 4;
+    public static final int DRM_MODE_CONNECTOR_Composite = 5;
+    public static final int DRM_MODE_CONNECTOR_SVIDEO = 6;
+    public static final int DRM_MODE_CONNECTOR_LVDS = 7;
+    public static final int DRM_MODE_CONNECTOR_Component = 8;
+    public static final int DRM_MODE_CONNECTOR_9PinDIN = 9;
+    public static final int DRM_MODE_CONNECTOR_DisplayPort = 10;
+    public static final int DRM_MODE_CONNECTOR_HDMIA = 11;
+    public static final int DRM_MODE_CONNECTOR_HDMIB = 12;
+    public static final int DRM_MODE_CONNECTOR_TV = 13;
+    public static final int DRM_MODE_CONNECTOR_eDP = 14;
+    public static final int DRM_MODE_CONNECTOR_VIRTUAL = 15;
+    public static final int DRM_MODE_CONNECTOR_DSI = 16;
+    public static final int DRM_MODE_CONNECTOR_DPI = 17;
+    public static final int DRM_MODE_CONNECTOR_WRITEBACK = 18;
+    public static final int DRM_MODE_CONNECTOR_SPI = 19;
+    public static final int DRM_MODE_CONNECTOR_USB = 20;
+
 
     public int getDisplayOutput(int display){
         throw new UnsupportedOperationException();
@@ -379,6 +404,12 @@ public abstract class DisplayOutputManager {
         public boolean IsNative;
     }
 
+    public static class DrmPriorityInfo {
+        public int connectorType;
+        public int connectorId;
+        public int priority;
+    }
+
     public int getHdmiUserSetting(int display){
         throw new UnsupportedOperationException();
     }
@@ -408,5 +439,22 @@ public abstract class DisplayOutputManager {
     public int getRepluginExternalDisplay(int display) {
         throw new UnsupportedOperationException();
     }
+
+    public List<DrmPriorityInfo> getConnectorPriority() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast) {
+        throw new UnsupportedOperationException();
+    }
+
+    public String getDynamicLogoName(int display) {
+        throw new UnsupportedOperationException();
+    }
+
+    public int setDynamicLogoName(int display, char itemOfStr, boolean isLast) {
+        throw new UnsupportedOperationException();
+    }
+
 }
 

@@ -83,4 +83,12 @@ interface IDisplayOutputManager {
     int setBlackWhiteMode(int display, boolean on);
     int setRepluginExternalDisplay(int type, int value);
     int getRepluginExternalDisplay(int type);
+
+    /* interface for multi displays switch */
+    int[] getConnectorPriority();
+    int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast);
+
+    /* interface for multi displays logo set */
+    String getDynamicLogoName(int display);
+    int setDynamicLogoName(int display, char logo_item, boolean isLast);
 }

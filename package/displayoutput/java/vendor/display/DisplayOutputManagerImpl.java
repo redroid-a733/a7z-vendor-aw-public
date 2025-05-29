@@ -24,6 +24,7 @@ import android.util.Log;
 
 import vendor.display.output.IDisplayOutputManager;
 import vendor.display.DisplayOutputManager.SinkInfo;
+import vendor.display.DisplayOutputManager.DrmPriorityInfo;
 
 import static vendor.display.DisplayOutputManager.DISPLAY_TVFORMAT_1080P_24HZ_3D_FP;
 import static vendor.display.DisplayOutputManager.DISPLAY_OUTPUT_TYPE_HDMI;
@@ -35,10 +36,13 @@ import static vendor.display.DisplayOutputManager.ENHANCE_DETAIL;
 import static vendor.display.DisplayOutputManager.ENHANCE_EDGE;
 import static vendor.display.DisplayOutputManager.ENHANCE_SATURATION;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class DisplayOutputManagerImpl {
     private String TAG = "DisplayOutputManagerImpl";
     private IDisplayOutputManager mService = null;
-    private static boolean DEBUG_ON = false;
+    private static boolean DEBUG_ON = true;
 
     public void setTAG(String tag) {
         TAG = tag;
@@ -77,6 +81,14 @@ public class DisplayOutputManagerImpl {
         boolean run() throws RemoteException;
     }
 
+    interface IntArrayCmd {
+        int[] run() throws RemoteException;
+    }
+
+    interface StringCmd {
+        String run() throws RemoteException;
+    }
+
     private int runIntCmd(IntCmd cmd, int display, String method, String param) {
         int retval = -1;
         if (mService != null) {
@@ -92,6 +104,32 @@ public class DisplayOutputManagerImpl {
 
     private boolean runBooleanCmd(BooleanCmd cmd, int display, String method, String param) {
         boolean retval = false;
+        if (mService != null) {
+            try {
+                retval = cmd.run();
+            } catch (RemoteException e) {
+                throw e.rethrowFromSystemServer();
+            }
+        }
+        debug("Display." + display + " " + method + ": param (" + param + ") value(" + retval + ")");
+        return retval;
+    }
+
+    private int[] runIntArrayCmd(IntArrayCmd cmd, int display, String method, String param) {
+        int[] retval = null;
+        if (mService != null) {
+            try {
+                retval = cmd.run();
+            } catch (RemoteException e) {
+                throw e.rethrowFromSystemServer();
+            }
+        }
+        debug("Display." + display + " " + method + ": param (" + param + ") value(" + retval + ")");
+        return retval;
+    }
+
+    private String runStringCmd(StringCmd cmd, int display, String method, String param) {
+        String retval = null;
         if (mService != null) {
             try {
                 retval = cmd.run();
@@ -381,4 +419,38 @@ public class DisplayOutputManagerImpl {
     public int getRepluginExternalDisplay(int display) {
         return runIntCmd(() -> { return mService.getRepluginExternalDisplay(display);}, display, "getRepluginExternalDisplay", null);
     }
+
+    public List<DrmPriorityInfo> getConnectorPriority() {
+        int[] data = runIntArrayCmd(() -> { return mService.getConnectorPriority();}, 0, "getConnectorPriority", null);
+        if (data == null || data.length == 0) {
+            debug("DrmPriorityInfo has no data or RemoteException happened");
+            return new ArrayList<>();
+        }
+        if (data.length % 3 != 0) {
+            Log.e(TAG, "DrmPriorityInfo list error : size = " + data.length);
+            return new ArrayList<>();
+        }
+        List<DrmPriorityInfo> infoList = new ArrayList<>();
+        for (int i = 0; i < data.length ; i = i + 3) {
+            DrmPriorityInfo info = new DrmPriorityInfo();
+            info.connectorType = data[i];
+            info.connectorId = data[i + 1];
+            info.priority = data[i + 2];
+            infoList.add(info);
+        }
+        return infoList;
+    }
+
+    public int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast) {
+        return runIntCmd(() -> { return mService.setConnectorPriority(connectorType, connectorId, priority, isLast);}, 0, "setConnectorPriority", null);
+    }
+
+    public String getDynamicLogoName(int display) {
+        return runStringCmd(() -> { return mService.getDynamicLogoName(display);}, display, "getDynamicLogoName", null);
+    }
+
+    public int setDynamicLogoName(int display, char itemOfStr, boolean isLast) {
+        return runIntCmd(() -> { return mService.setDynamicLogoName(display, itemOfStr, isLast);}, display, "setDynamicLogoName", null);
+    }
+
 }

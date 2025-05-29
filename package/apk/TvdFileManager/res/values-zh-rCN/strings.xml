@@ -146,4 +146,9 @@
     <string name="not_app_to_play_the_music">"还没安装音乐播放器"</string>
     <string name="not_app_to_oepn_the_gif">"还没安装查看动图的应用程序"</string>
     <string name="try_mount_fail">"磁盘挂载失败，无法打开"</string>
+
+    <string name="create_success">创建成功</string>
+    <string name="create_fail">创建失败</string>
+    <string name="add_new_dev_success">添加设备成功</string>
+    <string name="add_new_dev_fail">添加设备失败</string>
 </resources>

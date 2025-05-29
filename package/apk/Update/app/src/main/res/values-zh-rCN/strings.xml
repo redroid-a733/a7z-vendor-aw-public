@@ -81,4 +81,8 @@
     <string name="local_update_progress_reboot_confirm">是的</string>
     <string name="local_update_progress_reboot_cancel">不，我稍后重启</string>
     <string name="no_new_firmware">没有发现新固件</string>
+    <string name="verify_file_failed">验证文件失败</string>
+    <string name="apply_update_failed">应用更新失败</string>
+    <string name="update_failed">更新失败</string>
+    <string name="reboot_failed">重启失败</string>
 </resources>

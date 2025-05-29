@@ -149,4 +149,9 @@
     <string name="not_app_to_open_the_gif">have not install any app to open the gif</string>
 
     <string name="try_mount_fail">"Try to mount disk fail, can not open"</string>
+
+    <string name="create_success">create success</string>
+    <string name="create_fail">create fail</string>
+    <string name="add_new_dev_success">Add Device success</string>
+    <string name="add_new_dev_fail">Add Device fail</string>
 </resources>

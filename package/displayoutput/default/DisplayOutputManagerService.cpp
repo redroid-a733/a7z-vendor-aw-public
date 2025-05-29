@@ -38,6 +38,7 @@ using ::aidl::vendor::display::config::SNRInfo;
 using ::aidl::vendor::display::config::SNRFeatureMode;
 using ::aidl::vendor::display::config::HdcpAuthorizedStatus;
 using ::aidl::vendor::display::config::HdcpLevel;
+using ::aidl::vendor::display::config::DrmPriorityInfo;
 
 
 using namespace android;
@@ -702,6 +703,67 @@ int DisplayOutputManagerService::__setColorTemperature(int32_t in_display) {
     *_aidl_return = value;
     LOGD("getRepluginExternalDisplay type=%d value=%d", type, value);
     return ndk::ScopedAStatus::ok();
+}
+
+::ndk::ScopedAStatus DisplayOutputManagerService::getConnectorPriority(std::vector<int32_t>* _aidl_return)
+{
+    std::vector<int32_t> data;
+    std::vector<DrmPriorityInfo> drmInfo;
+    if (mDisplayConfig != nullptr) {
+        mDisplayConfig->getConnectorPriority(&drmInfo);
+        for (const auto& info : drmInfo) {
+            data.push_back(info.connectorType);
+            data.push_back(info.connectorId);
+            data.push_back(info.priority);
+        }
+    }
+    *_aidl_return = data;
+    return ::ndk::ScopedAStatus::ok();
+}
+
+std::vector<DrmPriorityInfo> drmInfoList;
+::ndk::ScopedAStatus DisplayOutputManagerService::setConnectorPriority(int32_t in_connectorType, int32_t in_connectorId,
+    int32_t in_priority, bool in_isLast, int32_t* _aidl_return)
+{
+    DrmPriorityInfo info;
+    int ret = 1;
+    info.connectorType = in_connectorType;
+    info.connectorId = in_connectorId;
+    info.priority = in_priority;
+    drmInfoList.push_back(info);
+    if (in_isLast) {
+		if (mDisplayConfig != nullptr) {
+			mDisplayConfig->setConnectorPriority(drmInfoList, &ret);
+			drmInfoList.clear();
+		}
+    }
+    *_aidl_return = ret;
+    return ::ndk::ScopedAStatus::ok();
+}
+
+::ndk::ScopedAStatus DisplayOutputManagerService::getDynamicLogoName(int32_t in_display, std::string* _aidl_return)
+{
+    std::string ret;
+    if (mDisplayConfig != nullptr) {
+        mDisplayConfig->getDynamicLogoName(in_display, &ret);
+    }
+    *_aidl_return = ret;
+    return ::ndk::ScopedAStatus::ok();
+}
+
+std::string logoName;
+::ndk::ScopedAStatus DisplayOutputManagerService::setDynamicLogoName(int32_t in_display, char16_t in_logo_item, bool isLast, int32_t* _aidl_return)
+{
+    int ret = 1;
+    logoName += in_logo_item;
+    if (isLast) {
+        if (mDisplayConfig != nullptr) {
+            mDisplayConfig->setDynamicLogoName(in_display, logoName, &ret);
+            logoName = "";
+        }
+    }
+    *_aidl_return = ret;
+    return ::ndk::ScopedAStatus::ok();
 }
 
 void DisplayOutputManagerService::initDefaultPlatform() {

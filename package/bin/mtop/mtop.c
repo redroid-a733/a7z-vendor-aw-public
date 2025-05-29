@@ -8,6 +8,9 @@
 #include <signal.h>
 #include <sched.h>
 #include <fcntl.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <dirent.h>
 
 #include <cutils/properties.h>
 #include <cutils/klog.h>
@@ -22,6 +25,12 @@ typedef struct NodeInfo {
 	unsigned int curcnt;
 	unsigned int precnt;
 	unsigned long long delta;
+	unsigned long long delta_latency_wr;
+	unsigned long long delta_latency_rd;
+	unsigned long long delta_bw_wr;
+	unsigned long long delta_bw_rd;
+	unsigned long long delta_cmd_wr;
+	unsigned long long delta_cmd_rd;
 } NodeInfo;
 
 typedef struct NodeUnit {
@@ -30,7 +39,19 @@ typedef struct NodeUnit {
 	unsigned int div;
 } NodeUnit;
 
+#define devfreq_path "/sys/class/devfreq/"
+#define MAX_PATH_LEN (256)
+static char dest_path[MAX_PATH_LEN] = {0};
+static char write_path[MAX_PATH_LEN] = {0};
+static char govern_path[MAX_PATH_LEN] = {0};
+static char last_min[64] = {0};
 int bandwidth[32];
+int latency_wr[32];
+int latency_rd[32];
+int bandwidth_wr[32];
+int bandwidth_rd[32];
+int cmd_wr[32];
+int cmd_rd[32];
 /**
  * NOTE: we allway put totddr at first array whether this node exit or not,
  * fot the totddr is caculated every time.
@@ -151,11 +172,33 @@ NodeInfo nodeInfo_sun60iw2[] = {
 	{ -1, "gpu", NULL, 0, 0, 0},
 	{ -1, "npu", NULL, 0, 0, 0},
 	{ -1, "de", NULL, 0, 0, 0},
+	{ -1, "eink", NULL, 0, 0, 0},
 	{ -1, "ve0", NULL, 0, 0, 0},
 	{ -1, "ve1", NULL, 0, 0, 0},
+	{ -1, "ve2", NULL, 0, 0, 0},
 	{ -1, "g2d", NULL, 0, 0, 0},
 	{ -1, "isp", NULL, 0, 0, 0},
 	{ -1, "csi", NULL, 0, 0, 0},
+};
+
+NodeUnit nodeUnit_sun65i[] = {
+	{ 0, "KB",   0},
+	{ 1, "MB",  1024},
+};
+
+NodeInfo nodeInfo_sun65iw1[] = {
+	{ -1, "total", NULL, 0, 0, 0},
+	{ -1, "caltot", NULL, 0, 0, 0},
+	{ -1, "cpu", NULL, 0, 0, 0},
+	{ -1, "isp", NULL, 0, 0, 0},
+	{ -1, "de", NULL, 0, 0, 0},
+	{ -1, "ve", NULL, 0, 0, 0},
+	{ -1, "g2d", NULL, 0, 0, 0},
+	{ -1, "gpu", NULL, 0, 0, 0},
+	{ -1, "csi", NULL, 0, 0, 0},
+	{ -1, "elink", NULL, 0, 0, 0},
+	{ -1, "iommu", NULL, 0, 0, 0},
+	{ -1, "pcie", NULL, 0, 0, 0},
 };
 
 NodeInfo *nodeInfo;
@@ -184,6 +227,7 @@ float delay;
 int iter;
 int mUnit = 0;
 int latency;
+int detail;
 bool tbandwidth = false;
 bool show_duration =false;
 char output_fn[256];
@@ -203,6 +247,13 @@ char origov[64];
 static int mtop_baner();
 static int mtop_read();
 static int mtop_read_bandwidth();
+static int mtop_read_bandwidth_rd();
+static int mtop_read_bandwidth_wr();
+static int mtop_read_latency_rd();
+static int mtop_read_latency_wr();
+static int mtop_read_cmd_wr();
+static int mtop_read_cmd_rd();
+static void mtop_nsi_update_detail();
 static void mtop_post();
 static void mtop_update();
 static void mtop_nsi_update();
@@ -339,6 +390,7 @@ static void usage(char *program)
 	fprintf(stdout, "    -o FILE  Output to a file.\n");
 	fprintf(stdout, "    -v Display mtop version.\n");
 	fprintf(stdout, "    -s sample npd bandwidth\n");
+	fprintf(stdout, "    -i sample pmu latency detail\n");
 	fprintf(stdout, "    -h Display this help screen.\n");
 	fprintf(stdout, "\n");
 }
@@ -352,66 +404,97 @@ static void version(void)
 	fprintf(stdout, "\n");
 }
 
-void signalDeal(int sig, siginfo_t *info, void *t) {
-	if ((sig == SIGINT) || (sig == SIGQUIT) || (sig == SIGKILL))
-		exit(0);
+void set_dmcfreq(char * freq_name)
+{
+	DIR *devfreq_dir = NULL;
+	struct dirent *dp = NULL;
+	int fd;
+	char readbuffer[64] = {0};
+
+	if (!(devfreq_dir = opendir(devfreq_path))) {
+		return;
+	}
+
+	while((dp = readdir(devfreq_dir)) != NULL) {
+		if ((!strncmp(dp->d_name, ".", 1)) ||
+			(!strncmp(dp->d_name, "..", 2))) {
+			continue;
+		}
+
+		if (strstr(dp->d_name, "dmcfreq")) {
+			strcpy(dest_path, devfreq_path);
+			strcat(dest_path, dp->d_name);
+			strcpy(write_path, dest_path);
+			strcpy(govern_path, dest_path);
+			strcat(dest_path, freq_name);
+			closedir(devfreq_dir);
+			break;
+		}
+	}
+	strcat(govern_path, "/governor");
+	if (!(strcmp(freq_name, "/max_freq"))) {
+		chmod(govern_path, 0444);
+		printf("set devfreq governor node 0444!\n");
+	}
+
+	fd = open(dest_path, O_RDONLY);
+	if (fd < 0) {
+		return;
+	}
+
+	read(fd, readbuffer, sizeof(readbuffer));
+	close(fd);
+
+	strcat(write_path, "/min_freq");
+
+	fd = open(write_path, O_RDWR);
+	if (fd < 0) {
+		return;
+	}
+
+	if (!(strcmp(freq_name, "/max_freq"))) {
+		/* here record init mini vlaue */
+		read(fd, last_min, sizeof(last_min));
+		write(fd, readbuffer, strlen(readbuffer));
+		printf("set min_freq to max_freq value!\n");
+	}
+
+	/* here restore init mini value */
+	if (!(strcmp(freq_name, "/min_freq"))) {
+		write(fd, last_min, strlen(last_min));
+		printf("\nrestore min_freq value!\n");
+	}
+	close(fd);
 }
 
-void __attribute__((constructor)) __init(void)
+void handle_signal(int signal_num)
 {
-	int fd;
-	int len;
-	struct sigaction act;
-
-	if (!access(DEVFREQ_GOVERNOR_DIR, F_OK)) {
-		fd = open(DEVFREQ_GOVERNOR_DIR, O_RDWR);
-		if (fd < 0) {
-			fprintf(stdout, "cannot open devfreq governor\n");
-			exit(-1);
-		}
-		len = read(fd, origov, sizeof(origov));
-		if (len <= 0) {
-			fprintf(stdout, "cannot read devfreq governor\n");
-			exit(-1);
-		}
-		write(fd, "performance", strlen("performance"));
-		close(fd);
-
-		act.sa_sigaction = signalDeal;
-		sigemptyset(&act.sa_mask);
-		act.sa_flags = SA_SIGINFO;
-		sigaction(SIGINT, &act, NULL);
-		sigaction(SIGQUIT, &act, NULL);
-		sigaction(SIGKILL, &act, NULL);
-	}
-}
-
-void __attribute__((destructor)) __fini(void)
-{
-	int fd;
-
-	if (!access(DEVFREQ_GOVERNOR_DIR, F_OK)) {
-		fd = open(DEVFREQ_GOVERNOR_DIR, O_WRONLY);
-		if (fd < 0) {
-			fprintf(stdout, "cannot open devfreq governor\n");
-			exit(-1);
-		}
-		write(fd, origov, strlen(origov));
-		close(fd);
-	}
+	/* "/min_freq" is part of read path */
+	set_dmcfreq("/min_freq");
+	chmod(govern_path, 0644);
+	printf("restore devfreq governor node 0644! signal_num %d\n", signal_num);
+	exit(0);
 }
 
 int main(int argc, char *argv[])
 {
 	int i;
 	char hardware[PROPERTY_VALUE_MAX];
-	unsigned long duration,max_duration = 0;
+	unsigned long duration, duration_detail, max_duration = 0;
 	struct timeval cur_t, pre_t;
-
+	struct timeval cur_t_detail, pre_t_detail;
 	pid_t pid = getpid();
 	struct sched_param param;
 	param.sched_priority = sched_get_priority_max(SCHED_RR);
 	sched_setscheduler(pid, SCHED_RR, &param);
+
+	signal(SIGINT, handle_signal);
+	signal(SIGTSTP, handle_signal);
+	signal(SIGQUIT, handle_signal);
+	signal(SIGABRT, handle_signal);
+	signal(SIGTERM, handle_signal);
+	/* "/max_freq" is part of read path */
+	set_dmcfreq("/max_freq");
 
 	property_get("ro.hardware", hardware, "sun9i");
 
@@ -449,6 +532,7 @@ int main(int argc, char *argv[])
 		if (!strncmp(hardware, "sun50iw9", strlen("sun50iw9"))) {
 			nodeInfo = nodeInfo_sun50iw9;
 			nodeCnt = sizeof(nodeInfo_sun50iw9)/sizeof(nodeInfo_sun50iw9[0]);
+			get_path();
 		} else if (!strncmp(hardware, "sun50iw10", strlen("sun50iw10"))) {
 			nodeInfo = nodeInfo_sun50iw10;
 			nodeCnt = sizeof(nodeInfo_sun50iw10)/sizeof(nodeInfo_sun50iw10[0]);
@@ -465,6 +549,11 @@ int main(int argc, char *argv[])
 			nodeInfo = nodeInfo_sun60iw2;
 			nodeUnit = nodeUnit_sun60i;
 			nodeCnt = sizeof(nodeInfo_sun60iw2)/sizeof(nodeInfo_sun60iw2[0]);
+			get_path();
+	} else if (!strncmp(hardware, "sun65iw1", strlen("sun65iw1"))) {
+			nodeInfo = nodeInfo_sun65iw1;
+			nodeUnit = nodeUnit_sun65i;
+			nodeCnt = sizeof(nodeInfo_sun65iw1)/sizeof(nodeInfo_sun65iw1[0]);
 			get_path();
 	} else {
 		fprintf(stdout, "not supported platform, deal as sun8i platform!\n");
@@ -533,6 +622,11 @@ int main(int argc, char *argv[])
 			continue;
 		}
 
+		if (!strcmp(argv[i], "-i")) {
+			detail = 1;
+			continue;
+		}
+
 		if (!strcmp(argv[i], "-o")) {
 			if (i + 1 >= argc) {
 				fprintf(stderr, "Option -o expects an argument.\n");
@@ -592,7 +686,8 @@ int main(int argc, char *argv[])
 
 	if (!strncmp(hardware, "sun50iw10", strlen("sun50iw10")) ||
 		!strncmp(hardware, "sun55i", strlen("sun55i")) ||
-		!strncmp(hardware, "sun60i", strlen("sun60i"))) {
+		!strncmp(hardware, "sun60i", strlen("sun60i")) ||
+		!strncmp(hardware, "sun65i", strlen("sun65i"))) {
 		set_nsi_pmu_timer(delay);
 		npd_delay = delay * npd_num_value;
 		if (npd_init == 1) {
@@ -621,15 +716,31 @@ int main(int argc, char *argv[])
 		gettimeofday(&pre_t,NULL);
 		while(1) {
 			usleep(delay * 1000 * 1000);
-			mtop_read_bandwidth();
-			mtop_nsi_update();
+			gettimeofday(&cur_t,NULL);
+			duration = (cur_t.tv_sec - pre_t.tv_sec) * 1000000 + (cur_t.tv_usec - pre_t.tv_usec);
+			pre_t = cur_t;
+			if (duration > max_duration)
+				max_duration = duration;
 			if (show_duration) {
-				gettimeofday(&cur_t,NULL);
-				duration = (cur_t.tv_sec - pre_t.tv_sec) * 1000000 + (cur_t.tv_usec - pre_t.tv_usec);
-				pre_t = cur_t;
-				if (duration > max_duration)
-					max_duration = duration;
 				printf("duration:%luus, max:%luus\n",duration, max_duration);
+			}
+			mtop_read_bandwidth();
+			if (detail == 1) {
+				gettimeofday(&pre_t_detail,NULL);
+				mtop_read_bandwidth_rd();
+				mtop_read_bandwidth_wr();
+				mtop_read_latency_rd();
+				mtop_read_latency_wr();
+				mtop_read_cmd_wr();
+				mtop_read_cmd_rd();
+				mtop_nsi_update_detail();
+				gettimeofday(&cur_t_detail,NULL);
+				duration_detail = (cur_t_detail.tv_sec - pre_t_detail.tv_sec) * 1000000 + (cur_t_detail.tv_usec - pre_t_detail.tv_usec);
+				if (duration_detail > duration) {
+					fprintf(stdout, "The data may be inaccurate\n");
+				}
+			} else {
+				mtop_nsi_update();
 			}
 		}
 	} else {
@@ -685,6 +796,168 @@ try:
 	strncpy(path_prefix, HWMON1_DIR, sizeof(path_prefix));
 	try_num++;
 	goto try;
+}
+
+static int mtop_read_bandwidth_rd(void)
+{
+	char path[256];
+	char buf[512];
+	int i = 0, j= 0;
+	char bwbuf[32][16];
+	char *p;
+
+	FILE *file = NULL;
+
+	snprintf(path, sizeof(path), "%s/pmu_%s", path_prefix, "bandwidth_rd");
+	file = fopen(path, "r");
+	if (!file)
+		return -1;
+	fseek(file, 0, SEEK_SET);
+	fgets(buf, 512, file);
+	for (p = strtok(buf, " "); p != NULL; p = strtok(NULL, " "), i++) {
+		memcpy(bwbuf[i], p, 16);
+		bandwidth_rd[i] = 0;
+		for (j = 0; bwbuf[i][j] >='0' && bwbuf[i][j] <= '9'; j++)
+			bandwidth_rd[i] = 10 * bandwidth_rd[i] + (bwbuf[i][j] - '0');
+	}
+	fclose(file);
+
+	return 0;
+}
+
+static int mtop_read_bandwidth_wr(void)
+{
+	char path[256];
+	char buf[512];
+	int i = 0, j= 0;
+	char bwbuf[32][16];
+	char *p;
+
+	FILE *file = NULL;
+
+	snprintf(path, sizeof(path), "%s/pmu_%s", path_prefix, "bandwidth_wr");
+	file = fopen(path, "r");
+	if (!file)
+		return -1;
+	fseek(file, 0, SEEK_SET);
+	fgets(buf, 512, file);
+	for (p = strtok(buf, " "); p != NULL; p = strtok(NULL, " "), i++) {
+		memcpy(bwbuf[i], p, 16);
+		bandwidth_wr[i] = 0;
+		for (j = 0; bwbuf[i][j] >='0' && bwbuf[i][j] <= '9'; j++)
+			bandwidth_wr[i] = 10 * bandwidth_wr[i] + (bwbuf[i][j] - '0');
+	}
+	fclose(file);
+
+	return 0;
+}
+
+static int mtop_read_latency_rd(void)
+{
+	char path[256];
+	char buf[512];
+	int i = 0, j= 0;
+	char bwbuf[32][16];
+	char *p;
+
+	FILE *file = NULL;
+
+	snprintf(path, sizeof(path), "%s/pmu_%s", path_prefix, "latency_rd");
+	file = fopen(path, "r");
+	if (!file)
+		return -1;
+	fseek(file, 0, SEEK_SET);
+	fgets(buf, 512, file);
+	for (p = strtok(buf, " "); p != NULL; p = strtok(NULL, " "), i++) {
+		memcpy(bwbuf[i], p, 16);
+		latency_rd[i] = 0;
+		for (j = 0; bwbuf[i][j] >='0' && bwbuf[i][j] <= '9'; j++)
+			latency_rd[i] = 10 * latency_rd[i] + (bwbuf[i][j] - '0');
+	}
+	fclose(file);
+
+	return 0;
+}
+
+static int mtop_read_latency_wr(void)
+{
+	char path[256];
+	char buf[512];
+	int i = 0, j= 0;
+	char bwbuf[32][16];
+	char *p;
+
+	FILE *file = NULL;
+
+	snprintf(path, sizeof(path), "%s/pmu_%s", path_prefix, "latency_wr");
+	file = fopen(path, "r");
+	if (!file)
+		return -1;
+	fseek(file, 0, SEEK_SET);
+	fgets(buf, 512, file);
+	for (p = strtok(buf, " "); p != NULL; p = strtok(NULL, " "), i++) {
+		memcpy(bwbuf[i], p, 16);
+		latency_wr[i] = 0;
+		for (j = 0; bwbuf[i][j] >='0' && bwbuf[i][j] <= '9'; j++)
+			latency_wr[i] = 10 * latency_wr[i] + (bwbuf[i][j] - '0');
+	}
+	fclose(file);
+
+	return 0;
+}
+
+static int mtop_read_cmd_rd(void)
+{
+	char path[256];
+	char buf[512];
+	int i = 0, j= 0;
+	char bwbuf[32][16];
+	char *p;
+
+	FILE *file = NULL;
+
+	snprintf(path, sizeof(path), "%s/pmu_%s", path_prefix, "cmd_rd");
+	file = fopen(path, "r");
+	if (!file)
+		return -1;
+	fseek(file, 0, SEEK_SET);
+	fgets(buf, 512, file);
+	for (p = strtok(buf, " "); p != NULL; p = strtok(NULL, " "), i++) {
+		memcpy(bwbuf[i], p, 16);
+		cmd_rd[i] = 0;
+		for (j = 0; bwbuf[i][j] >='0' && bwbuf[i][j] <= '9'; j++)
+			cmd_rd[i] = 10 * cmd_rd[i] + (bwbuf[i][j] - '0');
+	}
+	fclose(file);
+
+	return 0;
+}
+
+static int mtop_read_cmd_wr(void)
+{
+	char path[256];
+	char buf[512];
+	int i = 0, j= 0;
+	char bwbuf[32][16];
+	char *p;
+
+	FILE *file = NULL;
+
+	snprintf(path, sizeof(path), "%s/pmu_%s", path_prefix, "cmd_wr");
+	file = fopen(path, "r");
+	if (!file)
+		return -1;
+	fseek(file, 0, SEEK_SET);
+	fgets(buf, 512, file);
+	for (p = strtok(buf, " "); p != NULL; p = strtok(NULL, " "), i++) {
+		memcpy(bwbuf[i], p, 16);
+		cmd_wr[i] = 0;
+		for (j = 0; bwbuf[i][j] >='0' && bwbuf[i][j] <= '9'; j++)
+			cmd_wr[i] = 10 * cmd_wr[i] + (bwbuf[i][j] - '0');
+	}
+	fclose(file);
+
+	return 0;
 }
 
 static int mtop_read_bandwidth(void)
@@ -801,6 +1074,165 @@ static void mtop_update(void)
 		fflush(output_fp);
 	}
 }
+
+static void mtop_nsi_update_detail(void)
+{
+	int i, total = 0;
+	int total_latency_wr = 0;
+	int total_latency_rd = 0;
+	int total_bandwidth_wr = 0;
+	int total_bandwidth_rd = 0;
+	int total_cmd_wr = 0;
+	int total_cmd_rd = 0;
+	static unsigned long count = 0, max = 0;
+	static unsigned long latency_wr_max = 0;
+	static unsigned long latency_rd_max = 0;
+	static unsigned long bandwidth_wr_max = 0;
+	static unsigned long bandwidth_rd_max = 0;
+	static unsigned long cmd_wr_max = 0;
+	static unsigned long cmd_rd_max = 0;
+	for (i = 0; i < (nodeCnt); i++) {
+		if (nodeInfo[i].id == -1)
+			continue;
+		nodeInfo[i].delta = bandwidth[nodeInfo[i].id];
+		nodeInfo[i].delta /= delay;
+		nodeInfo[i].delta_bw_wr = bandwidth_wr[nodeInfo[i].id];
+		nodeInfo[i].delta_bw_wr /= delay;
+		nodeInfo[i].delta_bw_rd = bandwidth_rd[nodeInfo[i].id];
+		nodeInfo[i].delta_bw_rd /= delay;
+		nodeInfo[i].delta_latency_wr = latency_wr[nodeInfo[i].id];
+		nodeInfo[i].delta_latency_rd = latency_rd[nodeInfo[i].id];
+		nodeInfo[i].delta_cmd_wr = cmd_wr[nodeInfo[i].id];
+		nodeInfo[i].delta_cmd_rd = cmd_rd[nodeInfo[i].id];
+		if (mUnit) {
+			nodeInfo[i].delta /= nodeUnit[1].div;
+			nodeInfo[i].delta_bw_wr /= nodeUnit[1].div;
+			nodeInfo[i].delta_bw_rd /= nodeUnit[1].div;
+		}
+	}
+
+	for (i = 2; i < nodeCnt; i++) {
+		total += nodeInfo[i].delta;
+		total_latency_wr += nodeInfo[i].delta_latency_wr;
+		total_latency_rd += nodeInfo[i].delta_latency_rd;
+		total_bandwidth_wr += nodeInfo[i].delta_bw_wr;
+		total_bandwidth_rd += nodeInfo[i].delta_bw_rd;
+		total_cmd_wr += nodeInfo[i].delta_cmd_wr;
+		total_cmd_rd += nodeInfo[i].delta_cmd_rd;
+	}
+	nodeInfo[1].delta = total;
+	nodeInfo[1].delta_latency_wr = total_latency_wr;
+	nodeInfo[1].delta_latency_rd = total_latency_rd;
+	nodeInfo[1].delta_bw_wr = total_bandwidth_wr;
+	nodeInfo[1].delta_bw_rd = total_bandwidth_rd;
+	nodeInfo[1].delta_cmd_wr = total_cmd_wr;
+	nodeInfo[1].delta_cmd_rd = total_cmd_rd;
+
+	if (nodeInfo[0].delta > max)
+		max = nodeInfo[0].delta;
+
+	if (nodeInfo[0].delta_latency_wr > latency_wr_max)
+		latency_wr_max = nodeInfo[0].delta_latency_wr;
+
+	if (nodeInfo[0].delta_latency_rd > latency_rd_max)
+		latency_rd_max = nodeInfo[0].delta_latency_rd;
+
+	if (nodeInfo[0].delta_bw_wr > bandwidth_wr_max)
+		bandwidth_wr_max = nodeInfo[0].delta_bw_wr;
+
+	if (nodeInfo[0].delta_bw_rd > bandwidth_rd_max)
+		bandwidth_rd_max = nodeInfo[0].delta_bw_rd;
+
+	if (nodeInfo[0].delta_cmd_wr > cmd_wr_max)
+		cmd_wr_max = nodeInfo[0].delta_cmd_wr;
+
+	if (nodeInfo[0].delta_cmd_rd > cmd_rd_max)
+		cmd_rd_max = nodeInfo[0].delta_cmd_rd;
+
+	if (count % 20 == 0) {
+		fprintf(stdout, "\n");
+		fprintf(stdout, "max bandwidth:%-9lu\n", max);
+		fprintf(stdout, "bandwidth_wr_max:%-9lu\n", bandwidth_wr_max);
+		fprintf(stdout, "bandwidth_rd_max:%-9lu\n", bandwidth_rd_max);
+		fprintf(stdout, "latency_wr_max:%-9lu\n", latency_wr_max);
+		fprintf(stdout, "latency_rd_max:%-9lu\n", latency_rd_max);
+		fprintf(stdout, "cmd_wr_max:%-9lu\n", cmd_wr_max);
+		fprintf(stdout, "cmd_rd_max:%-9lu\n", cmd_rd_max);
+	}
+	fprintf(stdout, "name            ");
+	for (i = 0; i < nodeCnt; i++)
+		fprintf(stdout, "%-10s", nodeInfo[i].name);
+	fprintf(stdout, "\n");
+	fprintf(stdout, "bw              ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "bw_wr           ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_bw_wr));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "bw_rd           ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_bw_rd));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "latency_w(cyc)  ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_latency_wr));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "latency_r(cyc)  ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_latency_rd));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "cmd_wr          ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_cmd_wr));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "cmd_rd          ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_cmd_rd));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "cmd_total       ");
+	for (i = 0; i < nodeCnt; i++) {
+		fprintf(stdout, "%-9llu ", (unsigned long long)(nodeInfo[i].delta_cmd_wr + nodeInfo[i].delta_cmd_rd));
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "bw_wr/cmd_wr    ");
+	for (i = 0; i < nodeCnt; i++) {
+		if (nodeInfo[i].delta_cmd_wr) {
+			if (mUnit) {
+				fprintf(stdout, "%-9llu ", (unsigned long long)((nodeInfo[i].delta_bw_wr * nodeUnit[1].div * delay * 1024) / nodeInfo[i].delta_cmd_wr));
+			} else {
+				fprintf(stdout, "%-9llu ", (unsigned long long)((nodeInfo[i].delta_bw_wr * delay * 1024) / nodeInfo[i].delta_cmd_wr));
+			}
+		} else {
+			fprintf(stdout, "%-9llu ", (unsigned long long)nodeInfo[i].delta_cmd_wr);
+		}
+	}
+	fprintf(stdout, "\n");
+	fprintf(stdout, "bw_rd/cmd_rd    ");
+	for (i = 0; i < nodeCnt; i++) {
+		if (nodeInfo[i].delta_cmd_rd) {
+			if (mUnit) {
+				fprintf(stdout, "%-9llu ", (unsigned long long)((nodeInfo[i].delta_bw_rd * nodeUnit[1].div * delay * 1024) / nodeInfo[i].delta_cmd_rd));
+			} else {
+				fprintf(stdout, "%-9llu ", (unsigned long long)((nodeInfo[i].delta_bw_rd * delay * 1024) / nodeInfo[i].delta_cmd_rd));
+			}
+		} else {
+			fprintf(stdout, "%-9llu ", (unsigned long long)nodeInfo[i].delta_cmd_rd);
+		}
+	}
+	count++;
+	fprintf(stdout, "\n\n");
+
+}
+
 
 static void mtop_nsi_update(void)
 {

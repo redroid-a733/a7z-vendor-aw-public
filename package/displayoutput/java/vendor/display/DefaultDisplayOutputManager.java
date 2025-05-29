@@ -16,6 +16,7 @@
 
 package vendor.display;
 
+import java.util.List;
 
 public class DefaultDisplayOutputManager extends DisplayOutputManager {
     private static final String TAG = "DefaultDisplayOutputManager";
@@ -173,9 +174,29 @@ public class DefaultDisplayOutputManager extends DisplayOutputManager {
         return mImpl.getSinkInfo(display);
     }
 
-
     @Override
     public int[] getSupportModes(int display, int type) {
         return mImpl.getSupportModes(display, type);
     }
+
+    @Override
+    public List<DrmPriorityInfo> getConnectorPriority() {
+        return mImpl.getConnectorPriority();
+    }
+
+    @Override
+    public int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast) {
+        return mImpl.setConnectorPriority(connectorType, connectorId, priority, isLast);
+    }
+
+    @Override
+    public String getDynamicLogoName(int display) {
+        return mImpl.getDynamicLogoName(display);
+    }
+
+    @Override
+    public int setDynamicLogoName(int display, char itemOfStr, boolean isLast) {
+        return mImpl.setDynamicLogoName(display, itemOfStr, isLast);
+    }
+
 }

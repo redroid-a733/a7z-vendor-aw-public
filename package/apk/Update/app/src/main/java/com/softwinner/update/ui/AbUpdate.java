@@ -91,9 +91,8 @@ public class AbUpdate extends Activity {
                     break;
                 case UPDATE_PROGRESS_REFRESH:
                     mProgress = 20 + (msg.arg1 * 4 / 5);
-                    mShowProgress.setText(getString(R.string.local_update_progress_update) +
-                            String.valueOf(msg.arg1) + "%");
                     updateProgress(mProgress);
+                    mShowProgress.setText(getString(R.string.local_update_progress_update) + mProgress + "%");
                     break;
                 case UPDATE_APPLY_REBOOT:
                     updateProgress(100);
@@ -117,22 +116,21 @@ public class AbUpdate extends Activity {
                     mMsgRecord = "";
                     switch (msg.arg1) {
                         case UPDATE_VERIFY_PACKAGE_FAILED:
-                            mMsgRecord = "verify file";
+                            mMsgRecord = getString(R.string.verify_file_failed);
                             break;
                         case UPDATE_APPLY_PACKAGE_FAILED:
-                            mMsgRecord = "apply update";
+                            mMsgRecord = getString(R.string.apply_update_failed);
                             break;
                         case UPDATE_PROGRESS_REFRESH_FAILED:
-                            mMsgRecord = "update";
+                            mMsgRecord = getString(R.string.update_failed);
                             break;
                         case UPDATE_APPLY_REBOOT_FAILED:
-                            mMsgRecord = "reboot";
+                            mMsgRecord = getString(R.string.reboot_failed);
                             break;
                         default:
                             break;
                     }
                     if (!mMsgRecord.equals("")) {
-                        mMsgRecord += " failed";
                         mShowProgress.setText(mMsgRecord);
                     }
                     break;

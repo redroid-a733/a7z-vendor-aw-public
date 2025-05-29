@@ -81,5 +81,9 @@
     <string name="local_update_progress_reboot_confirm">Yes</string>
     <string name="local_update_progress_reboot_cancel">No, I will reboot later</string>
     <string name="no_new_firmware">No new firmware found</string>
+    <string name="verify_file_failed">verify file failed</string>
+    <string name="apply_update_failed">apply update failed</string>
+    <string name="update_failed">update failed</string>
+    <string name="reboot_failed">reboot failed</string>
 
 </resources>

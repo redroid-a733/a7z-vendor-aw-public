@@ -63,7 +63,7 @@ public abstract class BaseCamera {
     private static final int ShareBufferCanRead = 0;
     private static final int ShareBufferCanWrite = 1;
     private int mH264ShareBufferOffset = 20;
-    private final boolean DEBUG_SHARE_BUFQUEUE_SAVE_FILE = false;
+    private final boolean DEBUG_SHARE_BUFQUEUE_SAVE_FILE = true;
     private ShareBufQueue mMainH264StreamBufQueue;
     private ShareBufQueue mSubH264StreamBufQueue;
 
@@ -221,13 +221,11 @@ public abstract class BaseCamera {
     }
 
     public int getRecSubWidth() {
-        mRecSubWidth = mCameraWidth / 4;
-        return mRecSubWidth;
+        return 640;
     }
 
     public int getRecSubHeight() {
-        mRecSubHeight = mCameraHeight / 4;
-        return mRecSubHeight;
+        return 480;
     }
 
     public int getAudioSampleRate() {
@@ -930,9 +928,9 @@ public abstract class BaseCamera {
         }
         try {
             Class<Camera> cls = Camera.class;
-            Method method = cls.getMethod("awCamSetShareBuffer", FileDescriptor.class,
+            Method method = cls.getMethod("awCamSetShareBuffer", ParcelFileDescriptor.class,
                     int.class, int.class,int.class, int.class, int.class, int.class);
-            method.invoke(mCamera, fileDescriptor, cameraId, memLen, offset,
+            method.invoke(mCamera, fromFileDescriptor(fileDescriptor), cameraId, memLen, offset,
                     width, height, fps);
         } catch (Exception e) {
             Logger.e(TAG, "-----Error To awCamSetShareBuffer");

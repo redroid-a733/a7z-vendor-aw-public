@@ -24,6 +24,8 @@ import android.util.Log;
 
 import vendor.display.output.IDisplayOutputManager;
 
+import java.util.List;
+
 public class ExtendDisplayOutputManager extends DisplayOutputManager{
     private static final String TAG = "ExtendDisplayOutputManager";
     private DisplayOutputManagerImpl mImpl = null;
@@ -308,4 +310,25 @@ public class ExtendDisplayOutputManager extends DisplayOutputManager{
     public SinkInfo getSinkInfo(int display) {
         return mImpl.getSinkInfo(display);
     }
+
+    @Override
+    public List<DrmPriorityInfo> getConnectorPriority() {
+        return mImpl.getConnectorPriority();
+    }
+
+    @Override
+    public int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast) {
+        return mImpl.setConnectorPriority(connectorType, connectorId, priority, isLast);
+    }
+
+    @Override
+    public String getDynamicLogoName(int display) {
+        return mImpl.getDynamicLogoName(display);
+    }
+
+    @Override
+    public int setDynamicLogoName(int display, char itemOfStr, boolean isLast) {
+        return mImpl.setDynamicLogoName(display, itemOfStr, isLast);
+    }
+
 }

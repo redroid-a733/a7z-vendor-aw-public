@@ -1,10 +1,10 @@
-java_library_static{
+java_library_static {
     name: "softwinner.display.output",
     srcs: [
         "java/vendor/display/*",
     ],
     static_libs: [
-        "vendor.display.output-V2-java",
+        "vendor.display.output-V3-java",
         "vendor.display.config-V1.0-java",
 
     ],
@@ -31,8 +31,19 @@ aidl_interface {
             },
         },*/
     },
-    versions: [
-        "1",
-        "2",
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+        {
+            version: "2",
+            imports: [],
+        },
+        {
+            version: "3",
+            imports: [],
+        },
     ],
+
 }
