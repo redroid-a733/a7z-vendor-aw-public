@@ -35,6 +35,9 @@ import static vendor.display.DisplayOutputManager.ENHANCE_DENOISE;
 import static vendor.display.DisplayOutputManager.ENHANCE_DETAIL;
 import static vendor.display.DisplayOutputManager.ENHANCE_EDGE;
 import static vendor.display.DisplayOutputManager.ENHANCE_SATURATION;
+import static vendor.display.DisplayOutputManager.ENHANCE_COLOR_TEMPERATURE;
+import static vendor.display.DisplayOutputManager.ENHANCE_SMART_BACKLIGHT;
+import static vendor.display.DisplayOutputManager.ENHANCE_AISR;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -98,7 +101,7 @@ public class DisplayOutputManagerImpl {
                 throw e.rethrowFromSystemServer();
             }
         }
-        debug("Display." + display + " " + method + ": param (" + param + ") value(" + retval + ")");
+        debug("Display." + display + " " + Thread.currentThread().getStackTrace()[2].getMethodName() + ": param (" + param + ") value(" + retval + ")");
         return retval;
     }
 
@@ -350,6 +353,43 @@ public class DisplayOutputManagerImpl {
 
     public int setColorTemperature(int display, int value){
         return runIntCmd(() -> { return mService.setColorTemperature(display, value);}, display, "setColorTemperature", "value = " + value);
+    }
+
+    public boolean getAisrEnable(int display) {
+        return runBooleanCmd(() -> { return (mService.getEnhanceComponent(display, ENHANCE_AISR) == 1);}, display, "getAisrEnable", null);
+    }
+
+    public int setAisrEnable(int display, boolean on) {
+        return runIntCmd(() -> { return mService.setEnhanceComponent(display, ENHANCE_AISR, on ? 1 : 0);}, display, "setAisrEnable", "on = " + on);
+    }
+
+    public int getMaxLuminance(int display){
+        return runIntCmd(() -> { return mService.getMaxLuminance(display);}, display, "getMaxLuminance", null);
+    }
+
+    public int setMaxLuminance(int display, int value){
+        return runIntCmd(() -> { return mService.setMaxLuminance(display, value);}, display, "setMaxLuminance", "value = " + value);
+    }
+
+    public void setDisplayConfig(String key, String value) {
+        if (mService != null) {
+            try {
+                mService.setDisplayConfig(key, value);
+            } catch (RemoteException e) {
+                throw e.rethrowFromSystemServer();
+            }
+        }
+    }
+
+    public String getDisplayConfig(String key, String default_value) {
+        if (mService != null) {
+            try {
+                return mService.getDisplayConfig(key, default_value);
+            } catch (RemoteException e) {
+                throw e.rethrowFromSystemServer();
+            }
+        }
+        return null;
     }
 
     static public int getDisplayModeFromFormat(int format) {

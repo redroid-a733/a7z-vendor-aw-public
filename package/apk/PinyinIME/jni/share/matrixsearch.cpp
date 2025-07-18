@@ -850,7 +850,12 @@ size_t MatrixSearch::choose(size_t cand_id) {
                                          spl_id_ + fixed_hzs_, cand_len);
   assert(step_to_dmi_fr != static_cast<PoolPosType>(-1));
 
-  extend_mtrx_nd(matrix_[step_fr].mtrx_nd_fixed, &lpi_item, 1,
+  MatrixNode * mn = matrix_[step_fr].mtrx_nd_fixed;
+  if(mn == NULL)
+    return 0;
+
+
+  extend_mtrx_nd(mn, &lpi_item, 1,
                  step_to_dmi_fr, step_to);
 
   matrix_[step_to].mtrx_nd_fixed = mtrx_nd_pool_ + matrix_[step_to].mtrx_nd_pos;

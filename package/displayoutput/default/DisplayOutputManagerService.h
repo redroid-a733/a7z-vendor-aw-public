@@ -86,6 +86,10 @@ class DisplayOutputManagerService : public BnDisplayOutputManager {
   ::ndk::ScopedAStatus setConnectorPriority(int32_t in_connectorType, int32_t in_connectorId, int32_t in_priority, bool in_isLast, int32_t* _aidl_return) override;
   ::ndk::ScopedAStatus getDynamicLogoName(int32_t in_display, std::string* _aidl_return) override;
   ::ndk::ScopedAStatus setDynamicLogoName(int32_t in_display, char16_t in_logo_item, bool isLast, int32_t* _aidl_return) override;
+  ::ndk::ScopedAStatus setMaxLuminance(int32_t in_display, int32_t in_value, int32_t* _aidl_return) override;
+  ::ndk::ScopedAStatus getMaxLuminance(int32_t in_display, int32_t* _aidl_return) override;
+  ::ndk::ScopedAStatus setDisplayConfig(const std::string& key, const std::string& value) override;
+  ::ndk::ScopedAStatus getDisplayConfig(const std::string& key, const std::string& default_value, std::string* _aidl_return) override;
 
 public:
     DisplayOutputManagerService();

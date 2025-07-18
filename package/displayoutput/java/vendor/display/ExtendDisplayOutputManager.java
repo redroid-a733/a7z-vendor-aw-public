@@ -263,6 +263,16 @@ public class ExtendDisplayOutputManager extends DisplayOutputManager{
         return mImpl.setColorTemperature(display, value);
     }
 
+    @Override
+    public boolean getAisrEnable(int display) {
+        return mImpl.getAisrEnable(display);
+    }
+
+    @Override
+    public int setAisrEnable(int display, boolean on) {
+        return mImpl.setAisrEnable(display, on);
+    }
+
     static public int getDisplayModeFromFormat(int format) {
         return DisplayOutputManagerImpl.getDisplayModeFromFormat(format);
     }
@@ -331,4 +341,13 @@ public class ExtendDisplayOutputManager extends DisplayOutputManager{
         return mImpl.setDynamicLogoName(display, itemOfStr, isLast);
     }
 
+    @Override
+    public void setDisplayConfig(String key, String value) {
+        mImpl.setDisplayConfig(key, value);
+    }
+
+    @Override
+    public String getDisplayConfig(String key, String default_value) {
+        return mImpl.getDisplayConfig(key, default_value);
+    }
 }

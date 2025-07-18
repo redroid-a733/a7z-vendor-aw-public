@@ -76,14 +76,13 @@ enum EnumExternalDisplay {
     E_EXTERNAL_ORIENTATION = 1,
 };
 
-static const int maxEnhanceCount = 8;
 static const int COLOR_TEMPERATURE_ATTR = 8;
 /**
  *setDisplayArgs() will be deprecated on Android_T (or above), replace with setEnhanceComponent()
  */
 static const int ANDROID_T_API_LEVEL = 33;
 static const char* PROPERTY_ANDROID_API_LEVEL = "ro.build.version.sdk";
-static const char* property_list_[maxEnhanceCount] = {
+static const char* property_list_[] = {
     "persist.vendor.display.enhance_mode",
     "persist.vendor.display.enhance_bright",
     "persist.vendor.display.enhance_contrast",
@@ -91,7 +90,15 @@ static const char* property_list_[maxEnhanceCount] = {
     "persist.vendor.display.enhance_detail",
     "persist.vendor.display.enhance_edge",
     "persist.vendor.display.enhance_saturation",
+    "",
+    "",
+    "persist.vendor.display.enhance_aisr",
 };
+template<size_t N>
+size_t getArraySize(const char* (&)[N]) {
+    return N;
+}
+static size_t maxEnhanceCount = getArraySize(property_list_);
 static const char* kBlackWhiteModeProperty =    "persist.vendor.display.blackwhite_mode";
 static const char* kSmartBacklightProperty =    "persist.vendor.display.smart_backlight";
 static const char* kReadingModeProperty =       "persist.vendor.display.reading_mode";
@@ -100,10 +107,43 @@ static const char* kColorTemperatureProperty =  "persist.vendor.display.color_te
 static const char* kRepluginExternalFullProperty = "persist.vendor.display.external.full";
 static const char* kRepluginExternalOrientationProperty = "persist.vendor.display.external.orientation";
 
+static const char* kDisplayConfigPropertyPrefix =  "persist.vendor.display.config.";
+
 ::ndk::ScopedAStatus DisplayOutputManagerService::debug(bool in_on) {
     LOG(INFO) << "debug : " << in_on;
     DEBUG_ON = in_on;
     ALOGD("debug:%s", in_on ? "open" : "close");
+    return ndk::ScopedAStatus::ok();
+}
+
+::ndk::ScopedAStatus DisplayOutputManagerService::getMaxLuminance(
+    int32_t in_display, int32_t* _aidl_return) {
+    int value = -1;
+    if (mDisplayConfig != nullptr) {
+        //value = mDisplayConfig->getMaxLuminance(in_display);
+    }
+    *_aidl_return = value;
+    LOGD("getMaxLuminance value=%d", value);
+    return ndk::ScopedAStatus::ok();
+}
+::ndk::ScopedAStatus DisplayOutputManagerService::setMaxLuminance(
+    int32_t in_display, int32_t in_value, int32_t* _aidl_return) {
+    int ret = ERROR;
+    if (mDisplayConfig != nullptr) {
+        //ret = mDisplayConfig->setMaxLuminance(in_display, in_value);
+    }
+    *_aidl_return = ret;
+    LOGD("setMaxLuminance display=%d value=%d ret=%d", in_display, in_value, ret);
+    return ndk::ScopedAStatus::ok();
+}
+
+::ndk::ScopedAStatus DisplayOutputManagerService::setDisplayConfig(const std::string& key, const std::string& value) {
+    ::android::base::SetProperty(kDisplayConfigPropertyPrefix + key, value);
+    return ndk::ScopedAStatus::ok();
+}
+
+::ndk::ScopedAStatus DisplayOutputManagerService::getDisplayConfig(const std::string& key, const std::string& default_value, std::string* _aidl_return) {
+    *_aidl_return = ::android::base::GetProperty(kDisplayConfigPropertyPrefix + key, default_value);
     return ndk::ScopedAStatus::ok();
 }
 
@@ -798,6 +838,8 @@ void DisplayOutputManagerService::initDefaultPlatform() {
             mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_SMART_BACKLIGHT, value, &ret);
         }
     }
+    value  = ::android::base::GetIntProperty(property_list_[(int)EnhanceItem::ENHANCE_AISR], 0);
+    mDisplayConfig->setEnhanceComponent(0, EnhanceItem::ENHANCE_AISR, value, &ret);
 }
 
 DisplayOutputManagerService::DisplayOutputManagerService() {

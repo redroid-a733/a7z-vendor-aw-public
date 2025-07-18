@@ -505,6 +505,22 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
         return mDataSource.get(position);
     }
 
+    private boolean isDeviceRootPath(String path) {
+        if (mDevices == null) {
+            return false;
+        }
+        ArrayList<StorageVolume> devicesList = mDevices.getMountedDevicesList();
+        if (devicesList == null || devicesList.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < devicesList.size(); i++) {
+            if (path.equals(devicesList.get(i).getPath())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void getDeviceList() {
         mDataSource.clear();
         currentDir = rootPath;
@@ -1552,6 +1568,10 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                 e.printStackTrace();
                 file = "";
             }
+            boolean isDeviceRootPath = isDeviceRootPath(path1);
+            if (isDeviceRootPath) {
+                file = "";
+            }
             filepath = dir + ":" + type + "/" + dev + "/" + file;
         }
         this.path.setText(filepath);
@@ -1857,7 +1877,7 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
             String path1 = mDataSource.get(position);
 
             /* 显示索引条 */
-            showFileIndex(path1, position);
+            showFileIndex(currentDir, position);
             /* 显示预览信息 */
 
             int i;
@@ -1929,6 +1949,7 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                 }
             }
         } catch (Exception e) {
+            e.printStackTrace();
             Log.e(TAG, "exception");
         }
     }
@@ -3067,14 +3088,16 @@ public class EventHandler implements OnClickListener, OnItemSelectedListener, On
                     mTable.notifyDataSetChanged();
                     if (extraFlag.equals(BACK_TO_PRE)) {
                         int i = mPathStack.pop().intValue();
+
+                        getDetailForPosition(0);
                         if (currentPosition == i) {
-                            getDetailForPosition(i);
+
                         } else {
                             list.setSelection(i);
                         }
                     } else if (extraFlag.equals(GO_INTO_DIR)) {
                         mPathStack.push(Integer.valueOf(currentPosition));
-                        getDetailForPosition(currentPosition);
+                        getDetailForPosition(0);
                     }
                     scaningFile = false;
                     if (scaningBack) {

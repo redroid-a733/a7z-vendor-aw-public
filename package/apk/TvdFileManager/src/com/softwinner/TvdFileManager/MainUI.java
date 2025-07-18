@@ -754,6 +754,7 @@ public class MainUI extends ListActivity implements SurfaceHolder.Callback, OnPr
     protected void onResume() {
         super.onResume();
         int pos = list.getSelectedItemPosition();
+        pos = pos < 0 ? 0 : pos;
         mHandler.setItemSelected(pos);
         mHandler.isoClear();
     }

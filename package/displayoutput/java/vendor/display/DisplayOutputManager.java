@@ -40,6 +40,9 @@ public abstract class DisplayOutputManager {
     public static final int ENHANCE_DETAIL     = EnhanceItem.ENHANCE_DETAIL;
     public static final int ENHANCE_EDGE       = EnhanceItem.ENHANCE_EDGE;
     public static final int ENHANCE_SATURATION = EnhanceItem.ENHANCE_SATURATION;
+    public static final int ENHANCE_COLOR_TEMPERATURE = EnhanceItem.ENHANCE_COLOR_TEMPERATURE;
+    public static final int ENHANCE_SMART_BACKLIGHT   = EnhanceItem.ENHANCE_SMART_BACKLIGHT;
+    public static final int ENHANCE_AISR       = EnhanceItem.ENHANCE_AISR;
 
     private static DisplayOutputManager instance;
     public static DisplayOutputManager getInstance(){
@@ -366,6 +369,14 @@ public abstract class DisplayOutputManager {
         throw new UnsupportedOperationException();
     }
 
+    public boolean getAisrEnable(int display){
+        throw new UnsupportedOperationException();
+    }
+
+    public int setAisrEnable(int display, boolean on){
+        throw new UnsupportedOperationException();
+    }
+
     static public int getDisplayModeFromFormat(int format) {
         throw new UnsupportedOperationException();
     }
@@ -453,6 +464,14 @@ public abstract class DisplayOutputManager {
     }
 
     public int setDynamicLogoName(int display, char itemOfStr, boolean isLast) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void setDisplayConfig(String key, String value) {
+        throw new UnsupportedOperationException();
+    }
+
+    public String getDisplayConfig(String key, String default_value) {
         throw new UnsupportedOperationException();
     }
 

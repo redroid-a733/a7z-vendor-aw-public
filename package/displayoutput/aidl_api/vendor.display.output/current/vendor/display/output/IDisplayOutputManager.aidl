@@ -78,6 +78,10 @@ interface IDisplayOutputManager {
   int setBlackWhiteMode(int display, boolean on);
   int setRepluginExternalDisplay(int type, int value);
   int getRepluginExternalDisplay(int type);
+  int setMaxLuminance(int display, int maxLuminance);
+  int getMaxLuminance(int display);
+  void setDisplayConfig(in String key, in String value);
+  String getDisplayConfig(in String key, in String default_value);
   int[] getConnectorPriority();
   int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast);
   String getDynamicLogoName(int display);

@@ -72,6 +72,10 @@ class DisplayOutputManagerService : public BnDisplayOutputManager {
   ::ndk::ScopedAStatus getAuthorizedStatus(int32_t* _aidl_return) override;
   ::ndk::ScopedAStatus setRepluginExternalDisplay(int32_t in_display, int32_t in_value, int32_t* _aidl_return) override;
   ::ndk::ScopedAStatus getRepluginExternalDisplay(int32_t in_display, int32_t* _aidl_return) override;
+  ::ndk::ScopedAStatus setMaxLuminance(int32_t in_display, int32_t in_value, int32_t* _aidl_return) override;
+  ::ndk::ScopedAStatus getMaxLuminance(int32_t in_display, int32_t* _aidl_return) override;
+  ::ndk::ScopedAStatus setDisplayConfig(const std::string& key, const std::string& value) override;
+  ::ndk::ScopedAStatus getDisplayConfig(const std::string& key, const std::string& default_value, std::string* _aidl_return) override;
 
 public:
     DisplayOutputManagerService();

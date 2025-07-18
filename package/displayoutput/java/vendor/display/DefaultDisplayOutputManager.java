@@ -161,6 +161,16 @@ public class DefaultDisplayOutputManager extends DisplayOutputManager {
     }
 
     @Override
+    public boolean getAisrEnable(int display) {
+        return mImpl.getAisrEnable(display);
+    }
+
+    @Override
+    public int setAisrEnable(int display, boolean on) {
+        return mImpl.setAisrEnable(display, on);
+    }
+
+    @Override
     public int setRepluginExternalDisplay(int display, int value) {
         return mImpl.setRepluginExternalDisplay(display, value);
     }
@@ -187,6 +197,16 @@ public class DefaultDisplayOutputManager extends DisplayOutputManager {
     @Override
     public int setConnectorPriority(int connectorType, int connectorId, int priority, boolean isLast) {
         return mImpl.setConnectorPriority(connectorType, connectorId, priority, isLast);
+    }
+
+    @Override
+    public void setDisplayConfig(String key, String value) {
+        mImpl.setDisplayConfig(key, value);
+    }
+
+    @Override
+    public String getDisplayConfig(String key, String default_value) {
+        return mImpl.getDisplayConfig(key, default_value);
     }
 
     @Override
